@@ -6,4 +6,4 @@ Mappy is an independent, student-made tool for practising Class 10 Geography and
 
 Map pins and scoring circles are approximate and are meant for revision. For the official list of map items and exam requirements, refer to the CBSE syllabus for your academic year and the maps prescribed by your school.
 
-And this is vibecode thank you big man GPT
+And this is vibecoded thank you big man GPT
