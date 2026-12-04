@@ -2,7 +2,7 @@ name: Tag Mappy releases
 on:
   push:
     branches: [main]
-    paths: [index.html]
+    paths: [index.html, .github/workflows/release-tags.yml]
 permissions:
   contents: write
 jobs:
@@ -21,23 +21,10 @@ jobs:
             git tag "$1" "$2"
             git push origin "refs/tags/$1"
           }
-          # Small updates bump PATCH. Major features such as a subject or mobile support bump MINOR.
-          tag_once v1.0.0 "$(git rev-parse 6421b5ec6b5e0bd65c7866cb730402d49669d355^)"
-          tag_once v1.0.1 6421b5ec6b5e0bd65c7866cb730402d49669d355
-          tag_once v1.0.2 f33074b1bb4d5d2b317b707b995d60f6674de572
-          tag_once v1.0.3 ce1a7d62d1b2dced90ef706d8dd8d885f6c5b888
-          tag_once v1.0.4 37c1e4795e348b87850077140401ddd74f90a396
-          tag_once v1.0.5 18ffb8bcf5a265b0ff0cf7185437480a6f377b14
-          retire_label() {
-            if [[ "$(git rev-parse -q --verify "refs/tags/$1" || true)" == "$2" ]]; then
-              git push --force-with-lease="refs/tags/$1:$2" origin ":refs/tags/$1"
-            fi
-          }
-          retire_label v1.1.0 6421b5ec6b5e0bd65c7866cb730402d49669d355
-          retire_label v1.1.1 f33074b1bb4d5d2b317b707b995d60f6674de572
-          retire_label v1.2.0 ce1a7d62d1b2dced90ef706d8dd8d885f6c5b888
-          retire_label v1.3.0 37c1e4795e348b87850077140401ddd74f90a396
-          retire_label v1.4.0 18ffb8bcf5a265b0ff0cf7185437480a6f377b14
+          # PATCH for small changes; MINOR for large features such as a subject or platform.
+          # Historical release map (old Git tags may remain as aliases):
+          # v1.0.4 = 37c1e4795e348b87850077140401ddd74f90a396
+          # v1.0.5 = 18ffb8bcf5a265b0ff0cf7185437480a6f377b14
           version=$(sed -nE 's/.*<meta name="application-version" content="([0-9]+\.[0-9]+\.[0-9]+)">.*/\1/p' index.html)
           [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
           tag_once "v$version" "$GITHUB_SHA"
