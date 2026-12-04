@@ -362,7 +362,7 @@ function restartRun(){
 $('#restartDialog').addEventListener('close',resumeClock);
 function persist(){save(runKey(mode),session)}
 function target(q){return [(q.lon-67)*18,(38-q.lat)*20]}
-const pinRadius=5;
+const pinRadius=6.5;
 const fullView=()=>({x:-10,y:0,w:600,h:670});
 let view=fullView();
 const clamp=(v,min,max)=>Math.max(min,Math.min(v,max));
