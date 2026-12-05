@@ -978,12 +978,12 @@ function syncScore(){
 }
 async function refreshBoard(){
  try{
- const rows=await rpc('mappy_board');
+ const rows=(await rpc('mappy_board')).filter(player=>player.xp>0);
  $('#rankList').replaceChildren(...rows.map(p=>{
  const li=document.createElement('li'),points=document.createElement('b');
  li.textContent=p.name+(p.id===player.id?' (you)':'');points.textContent='⚡ '+p.xp+' XP';li.append(points);return li;
  }));
- $('#shareStatus').textContent=rows.length?'':'No players yet. Be the first to join.';
+ $('#shareStatus').textContent=rows.length?'':'No players with XP yet. Earn XP to appear here.';
  }catch{$('#shareStatus').textContent='Couldn’t load scores. Check your connection.'}
 }
 function openBoard(){
