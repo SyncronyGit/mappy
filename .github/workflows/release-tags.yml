@@ -1,4 +1,4 @@
-name: Tag Mappy releases
+name: Tag Mapsy releases
 on:
   push:
     branches: [main]
