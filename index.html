@@ -164,7 +164,7 @@ header {container:toolbar / inline-size;display:grid;grid-template-columns:1fr a
 #xpButton .icon {color:var(--gold)}
 main {flex:1;display:grid;grid-template-columns:minmax(0,1fr);align-items:center;padding:32px 0 20px}
 .workspace {
-  display:grid;grid-template-columns:minmax(406px,40%) minmax(0,1fr);
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(406px,40%);
   align-items:center;gap:clamp(16px,4vw,65px);width:100%;max-width:1200px;
   margin-inline:auto;
 }
@@ -242,7 +242,8 @@ main {flex:1;display:grid;grid-template-columns:minmax(0,1fr);align-items:center
 
 /* Practice and review */
 .game {grid-template-rows:auto auto;row-gap:16px;align-content:center}
-.game .chart {grid-column:2;grid-row:1/3;height:clamp(530px,73svh,815px)}
+.home .chart {grid-area:1/1}
+.game .chart {grid-column:1;grid-row:1/3;height:clamp(530px,73svh,815px)}
 .run-tools {align-self:end;flex-wrap:wrap}
 .run-tools button:first-child {margin-right:auto}
 .run-tools button[aria-label="Previous question"] svg {transform:rotate(180deg)}

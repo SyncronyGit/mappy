@@ -104,7 +104,7 @@ Use the platform interface font throughout. Set chapter names slightly heavier t
 
 ## Layout
 
-Centre the workspace within 1200px. The left sheet takes 40% with a 406px minimum. At 860px and below, place the home map above the chapters. During practice the prompt leads, followed by the map and answer controls.
+Centre the workspace within 1200px. The map sits on the left. The chapter and quiz panels on the right take 40% with a 406px minimum. At 860px and below, place the home map above the chapters. During practice the prompt leads, followed by the map and answer controls.
 
 ## Elevation & Depth
 
