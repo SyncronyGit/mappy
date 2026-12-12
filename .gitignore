@@ -1,0 +1,7 @@
+supabase/.temp/
+tests/node_modules/
+.impeccable/config.local.json
+.impeccable/review/
+.impeccable/hook.cache.json
+
+.agents/skills/impeccable/
