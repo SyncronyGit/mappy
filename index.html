@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="application-version" content="1.1.0">
+<meta name="application-version" content="1.1.1">
 <title>Mapsy · Class 10 map practice</title>
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+CjxkZWZzPgogPGxpbmVhckdyYWRpZW50IGlkPSJhIiB4Mj0iLjciIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjNzNjOGZmIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMjM2MWM4Ii8+PC9saW5lYXJHcmFkaWVudD4KIDxsaW5lYXJHcmFkaWVudCBpZD0iYiIgeDI9Ii42IiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzI2NTA5NSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzUyOWVmNiIvPjwvbGluZWFyR3JhZGllbnQ+CiA8bGluZWFyR3JhZGllbnQgaWQ9ImMiIHgyPSIuMiIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiM1NWE2ZmUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxNTNkOGEiLz48L2xpbmVhckdyYWRpZW50Pgo8L2RlZnM+CjxwYXRoIGZpbGw9InVybCgjYSkiIGQ9Ik0yIDEycTAtMiAyLTNsMTItNXYzNEw1IDQzcS0zIDEtMy0yWiIvPgo8cGF0aCBmaWxsPSJ1cmwoI2IpIiBkPSJNMTYgNGwxNiA2djM0bC0xNi02WiIvPgo8cGF0aCBmaWxsPSJ1cmwoI2MpIiBkPSJNMzIgMTBsMTEtNXEzLTEgMyAydjI5cTAgMi0yIDNsLTEyIDVaIi8+CjxwYXRoIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIuOTIiIGZpbGwtcnVsZT0iZXZlbm9kZCIgZD0iTTI0IDEyYTkgOSAwIDAgMSA5IDlxMCA1LTkgMTQtOS05LTktMTRhOSA5IDAgMCAxIDktOVptMCA1YTQgNCAwIDEgMCAwIDggNCA0IDAgMSAwIDAtOFoiLz4KPC9zdmc+Cg==">
 <style>
@@ -806,7 +806,7 @@ body.matching :is(.brand,#xpButton):disabled {opacity:1}
     <button type="button" id="editNickname" onclick="prefs.close();pickNickname()">Change nickname</button>
     <button type="button" class="quiet clear-data" onclick="clearMapsy()">Clear all data</button>
   </div>
-  <small>Mapsy v1.1.0</small>
+  <small>Mapsy v1.1.1</small>
 </dialog>
 <dialog id="pauseDialog" class="glass" aria-labelledby="pauseTitle">
   <h2 id="pauseTitle">Practice paused</h2><p>Your place is saved.</p>
@@ -2328,7 +2328,9 @@ const duel=(()=>{
     renderMatch();sync();
   }
   function quit(){
-    if(playing()&&screen!=='finish')showSheet($('#quitMatch'));
+    // The round can replace the Leave button mid-transition. Fade in place.
+    const sheet=$('#quitMatch');
+    if(playing()&&screen!=='finish'&&!sheet.open)showSheet(sheet,null);
   }
   function restore(){
     let saved;
