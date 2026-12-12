@@ -7,3 +7,30 @@ Mapsy is an independent, student-made tool for practising Class 10 Geography and
 Map pins and scoring circles are approximate and are meant for revision. For the official list of map items and exam requirements, refer to the CBSE syllabus for your academic year and the maps prescribed by your school.
 
 And this is vibecoded thank you big man GPT
+
+## 1v1 matches
+
+Open **1v1** beside the XP leaderboard. Copy your eight-character room code or enter a friend’s code to join them. Closing the sidebar keeps you in the room. **Leave** exits it.
+
+The host can mix Geography and History chapters. Expand **Playlist** to remove chapters or drag the three-line handles. With a handle focused, use the up and down arrow keys. Once both players are in the room, the header turns green and says **Ready**. Add at least one chapter and select **Start match**.
+
+Both players get the same shuffled questions in chapter order. Each question lasts 25 seconds by default. The host can also choose 15 or 45 seconds. Lock in one answer or skip. The answer appears when both players finish or the timer expires. Each correct answer gives one point and the usual chapter XP. The higher score wins, and equal scores draw. Leaving during a match forfeits it.
+
+The server keeps the clock running across tab switches and reloads. Reload the same tab to reconnect. An absent player loses their lobby seat after 45 seconds or forfeits an active match after 60 seconds. Inactive rooms expire after two minutes and are removed when the next room is created.
+
+## Development
+
+Serve the folder with `python3 -m http.server 3000` and open `http://localhost:3000`. Use HTTPS outside localhost. The app stays in `index.html` and has no build step.
+
+The existing Supabase project serves the `mapsy_duel` RPC. The migration in `supabase/migrations` creates the private question key and room state plus the public entry point. It is already applied to Mapsy. For a separate project, apply the migration once and configure the RPC URL and publishable key in `index.html`. The existing leaderboard and analytics functions are separate from this migration. Keep the server question IDs and grading key aligned with the default Geography and History banks when editing the questions.
+
+The tests run against an isolated PostgreSQL database in PGlite. Browser requests use the local test database and leave the live leaderboard and usage counters untouched.
+
+```sh
+cd tests
+npm ci
+npx playwright install chromium
+npm test
+```
+
+Set `CHROMIUM_PATH` to use an installed Chromium executable. For design work, install the project skill with `npx impeccable@4.13.11 install --project --providers=codex`. Reload Codex and review the project hooks in `/hooks`. The shared hook settings and design context are checked in. The downloaded skill and per-user consent stay local.
