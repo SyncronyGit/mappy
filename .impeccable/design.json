@@ -1,0 +1,267 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-12T11:09:34.299496+00:00",
+  "title": "Design System: Mapsy",
+  "extensions": {
+    "colorMeta": {
+      "accent-fill": {
+        "role": "primary",
+        "displayName": "Action blue",
+        "canonical": "#205ebf",
+        "tonalRamp": [
+          "oklch(15% 0.043 260)",
+          "oklch(26% 0.094 260)",
+          "oklch(38% 0.146 260)",
+          "oklch(50% 0.170 260)",
+          "oklch(62% 0.158 260)",
+          "oklch(74% 0.121 260)",
+          "oklch(86% 0.068 260)",
+          "oklch(95% 0.026 260)"
+        ]
+      },
+      "accent-text": {
+        "role": "primary",
+        "displayName": "Link blue",
+        "canonical": "#154e99",
+        "tonalRamp": [
+          "oklch(15% 0.035 257)",
+          "oklch(26% 0.077 257)",
+          "oklch(38% 0.120 257)",
+          "oklch(50% 0.140 257)",
+          "oklch(62% 0.130 257)",
+          "oklch(74% 0.099 257)",
+          "oklch(86% 0.056 257)",
+          "oklch(95% 0.021 257)"
+        ]
+      },
+      "label": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#15263c",
+        "tonalRamp": [
+          "oklch(15% 0.011 253)",
+          "oklch(26% 0.025 253)",
+          "oklch(38% 0.039 253)",
+          "oklch(50% 0.045 253)",
+          "oklch(62% 0.042 253)",
+          "oklch(74% 0.032 253)",
+          "oklch(86% 0.018 253)",
+          "oklch(95% 0.007 253)"
+        ]
+      },
+      "label-2": {
+        "role": "neutral",
+        "displayName": "Slate",
+        "canonical": "#374a61",
+        "tonalRamp": [
+          "oklch(15% 0.011 250)",
+          "oklch(26% 0.025 250)",
+          "oklch(38% 0.039 250)",
+          "oklch(50% 0.045 250)",
+          "oklch(62% 0.042 250)",
+          "oklch(74% 0.032 250)",
+          "oklch(86% 0.018 250)",
+          "oklch(95% 0.007 250)"
+        ]
+      },
+      "bg-grouped": {
+        "role": "neutral",
+        "displayName": "Mist",
+        "canonical": "#e4eef7",
+        "tonalRamp": [
+          "oklch(15% 0.007 245)",
+          "oklch(26% 0.017 245)",
+          "oklch(38% 0.026 245)",
+          "oklch(50% 0.030 245)",
+          "oklch(62% 0.028 245)",
+          "oklch(74% 0.021 245)",
+          "oklch(86% 0.012 245)",
+          "oklch(95% 0.004 245)"
+        ]
+      },
+      "bg-cell": {
+        "role": "neutral",
+        "displayName": "Ice",
+        "canonical": "#f8fbff",
+        "tonalRamp": [
+          "oklch(15% 0.003 248)",
+          "oklch(26% 0.007 248)",
+          "oklch(38% 0.010 248)",
+          "oklch(50% 0.012 248)",
+          "oklch(62% 0.011 248)",
+          "oklch(74% 0.009 248)",
+          "oklch(86% 0.005 248)",
+          "oklch(95% 0.002 248)"
+        ]
+      },
+      "success": {
+        "role": "secondary",
+        "displayName": "Pine",
+        "canonical": "#095538",
+        "tonalRamp": [
+          "oklch(15% 0.028 163)",
+          "oklch(26% 0.061 163)",
+          "oklch(38% 0.095 163)",
+          "oklch(50% 0.110 163)",
+          "oklch(62% 0.102 163)",
+          "oklch(74% 0.078 163)",
+          "oklch(86% 0.044 163)",
+          "oklch(95% 0.017 163)"
+        ]
+      },
+      "error": {
+        "role": "secondary",
+        "displayName": "Brick",
+        "canonical": "#962d27",
+        "tonalRamp": [
+          "oklch(15% 0.037 28)",
+          "oklch(26% 0.083 28)",
+          "oklch(38% 0.129 28)",
+          "oklch(50% 0.150 28)",
+          "oklch(62% 0.140 28)",
+          "oklch(74% 0.106 28)",
+          "oklch(86% 0.060 28)",
+          "oklch(95% 0.022 28)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "heading": {
+        "displayName": "Heading",
+        "purpose": "Chapter library heading."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Dialog titles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Instructions and answers."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "Controls and subject labels."
+      }
+    },
+    "shadows": [
+      {
+        "name": "hairline",
+        "value": "inset 0 1.5px 1px var(--shine),inset 0 -1px 1px var(--rim),inset 0 0 0 1px var(--rim)",
+        "purpose": "Glass edges"
+      },
+      {
+        "name": "depth",
+        "value": "0 4px 14px rgb(27 55 86 / 9%),0 1px 3px rgb(32 69 100 / 7%)",
+        "purpose": "Controls"
+      },
+      {
+        "name": "float",
+        "value": "0 16px 54px rgb(0 0 0 / 11%),0 3px 10px rgb(0 0 0 / 6%)",
+        "purpose": "Panels"
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(.2,.8,.25,1)",
+        "purpose": "Button presses, switches and dialog entry."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact",
+        "value": "1040px"
+      },
+      {
+        "name": "stack",
+        "value": "860px"
+      },
+      {
+        "name": "phone",
+        "value": "540px"
+      },
+      {
+        "name": "narrow",
+        "value": "370px"
+      }
+    ],
+    "dark": {
+      "accent-text": "#acd2ff",
+      "label": "#f4f8ff",
+      "label-2": "#c0d1e3",
+      "bg-grouped": "#142339",
+      "bg-cell": "#243953",
+      "success": "#8aeec1",
+      "error": "#ffb3aa"
+    },
+    "backdropFilter": "blur(22px) saturate(145%)"
+  },
+  "components": [
+    {
+      "name": "Primary button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Start practising.",
+      "html": "<button class=\"ds-btn\" type=\"button\">Start practising</button>",
+      "css": ".ds-btn{box-sizing:border-box;font-family:-apple-system, BlinkMacSystemFont, \"Helvetica Neue\", \"Segoe UI\", system-ui, sans-serif;color:var(--label,#15263c);letter-spacing:-.012em;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;  min-height:44px;padding:9px 18px;font-size:.9375rem;line-height:1.3;font-weight:570;  border:0;border-radius:100px;background:var(--face,rgb(255 255 255 / 54%));box-shadow:var(--hairline,inset 0 1.5px 1px var(--shine,rgb(255 255 255 / 88%)),inset 0 -1px 1px var(--rim,rgb(255 255 255 / 57%)),inset 0 0 0 1px var(--rim,rgb(255 255 255 / 57%))),var(--depth,0 4px 14px rgb(27 55 86 / 9%),0 1px 3px rgb(32 69 100 / 7%));transition:transform .18s var(--ease,cubic-bezier(.2,.8,.25,1)),background-color .18s,color .18s,box-shadow .18s;color:white;font-size:1rem;font-weight:590;min-height:50px;  background:linear-gradient(177deg,#ffffff1f,transparent 58%,#07357633),var(--accent-fill,#205ebf);  box-shadow:inset 0 1px 1px #fff9,inset 0 0 0 1px #0946922b,inset 0 -2px 5px #082f7c29,0 4px 9px #13448425;}.ds-btn:hover:not(:disabled){background-color:#174fa7}.ds-btn:disabled{background:var(--fill-2,rgba(39, 77, 111, .075));box-shadow:none;color:var(--label-2,#374a61);opacity:1;}.ds-btn:focus-visible{outline:3px solid var(--accent-text,#154e99);outline-offset:3px;}.ds-btn:active:not(:disabled){transform:scale(.96)}@media(prefers-reduced-motion:reduce){.ds-btn:active:not(:disabled){transform:none}}"
+    },
+    {
+      "name": "Secondary button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Cancel.",
+      "html": "<button class=\"ds-btn\" type=\"button\">Cancel</button>",
+      "css": ".ds-btn{box-sizing:border-box;font-family:-apple-system, BlinkMacSystemFont, \"Helvetica Neue\", \"Segoe UI\", system-ui, sans-serif;color:var(--label,#15263c);letter-spacing:-.012em;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;  min-height:44px;padding:9px 18px;font-size:.9375rem;line-height:1.3;font-weight:570;  border:0;border-radius:100px;background:var(--face,rgb(255 255 255 / 54%));box-shadow:var(--hairline,inset 0 1.5px 1px var(--shine,rgb(255 255 255 / 88%)),inset 0 -1px 1px var(--rim,rgb(255 255 255 / 57%)),inset 0 0 0 1px var(--rim,rgb(255 255 255 / 57%))),var(--depth,0 4px 14px rgb(27 55 86 / 9%),0 1px 3px rgb(32 69 100 / 7%));transition:transform .18s var(--ease,cubic-bezier(.2,.8,.25,1)),background-color .18s,color .18s,box-shadow .18s;}.ds-btn:hover:not(:disabled){background-color:var(--face,rgb(255 255 255 / 54%))}.ds-btn:disabled{opacity:.55;cursor:default;}.ds-btn:focus-visible{outline:3px solid var(--accent-text,#154e99);outline-offset:3px;}.ds-btn:active:not(:disabled){transform:scale(.96)}@media(prefers-reduced-motion:reduce){.ds-btn:active:not(:disabled){transform:none}}"
+    },
+    {
+      "name": "Quiet button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "I’ll do it later.",
+      "html": "<button class=\"ds-btn\" type=\"button\">I’ll do it later</button>",
+      "css": ".ds-btn{box-sizing:border-box;font-family:-apple-system, BlinkMacSystemFont, \"Helvetica Neue\", \"Segoe UI\", system-ui, sans-serif;color:var(--label,#15263c);letter-spacing:-.012em;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;  min-height:44px;padding:9px 18px;font-size:.9375rem;line-height:1.3;font-weight:570;  border:0;border-radius:100px;background:var(--face,rgb(255 255 255 / 54%));box-shadow:var(--hairline,inset 0 1.5px 1px var(--shine,rgb(255 255 255 / 88%)),inset 0 -1px 1px var(--rim,rgb(255 255 255 / 57%)),inset 0 0 0 1px var(--rim,rgb(255 255 255 / 57%))),var(--depth,0 4px 14px rgb(27 55 86 / 9%),0 1px 3px rgb(32 69 100 / 7%));transition:transform .18s var(--ease,cubic-bezier(.2,.8,.25,1)),background-color .18s,color .18s,box-shadow .18s;background:transparent;box-shadow:none;color:var(--accent-text,#154e99);}.ds-btn:hover:not(:disabled){background-color:var(--face,rgb(255 255 255 / 54%))}.ds-btn:disabled{opacity:.55;cursor:default;}.ds-btn:focus-visible{outline:3px solid var(--accent-text,#154e99);outline-offset:3px;}.ds-btn:active:not(:disabled){transform:scale(.96)}@media(prefers-reduced-motion:reduce){.ds-btn:active:not(:disabled){transform:none}}"
+    },
+    {
+      "name": "Nickname",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Optional player name.",
+      "html": "<input class=\"ds-input\" aria-label=\"Nickname\" placeholder=\"Nickname\" maxlength=\"20\">",
+      "css": ".ds-input{box-sizing:border-box;color:var(--label,#15263c);font:1rem/1.44 -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", \"Segoe UI\", system-ui, sans-serif;width:100%;padding:12px 15px;min-height:48px;font-size:1rem;background:var(--bg-cell,#f8fbff);  border-radius:16px;border:1px solid var(--rule,rgb(53 83 108 / 16%));box-shadow:inset 0 1px 3px #1434590e;  caret-color:var(--accent-text,#154e99);}.ds-input::placeholder{color:var(--placeholder,#526479)}.ds-input:is(:hover,:active){cursor:text}.ds-input:focus-visible{outline:2px solid var(--accent-fill,#205ebf);outline-offset:1px}.ds-input[aria-invalid]{border-color:var(--error,#962d27)}"
+    },
+    {
+      "name": "Subject switch",
+      "kind": "nav",
+      "refersTo": "segments",
+      "description": "Choose a subject.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Subject\"><button class=\"ds-btn\" aria-pressed=\"true\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"9.5\"/><ellipse cx=\"12\" cy=\"12\" rx=\"4.3\" ry=\"9.5\"/><path d=\"M2.5 12h19M4.5 6.3q7.5 3 15 0M4.5 17.7q7.5-3 15 0\"/></svg>Geography</button><button class=\"ds-btn\" aria-pressed=\"false\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"M2 8h20L12 2.5zM5 11v6m4.7-6v6m4.6-6v6m4.7-6v6M3.5 19h17M2 22h20\"/></svg>History</button></nav>",
+      "css": ".ds-nav{background:linear-gradient(146deg,var(--rim,rgb(255 255 255 / 57%)),transparent 59%),var(--glass,rgb(240 247 255 / 49%));  -webkit-backdrop-filter:var(--blur,blur(22px) saturate(145%));backdrop-filter:var(--blur,blur(22px) saturate(145%));  box-shadow:var(--hairline,inset 0 1.5px 1px var(--shine,rgb(255 255 255 / 88%)),inset 0 -1px 1px var(--rim,rgb(255 255 255 / 57%)),inset 0 0 0 1px var(--rim,rgb(255 255 255 / 57%))),var(--depth,0 4px 14px rgb(27 55 86 / 9%),0 1px 3px rgb(32 69 100 / 7%));padding:4px;display:flex;border-radius:36px;  align-items:stretch;justify-content:center;gap:2px;}.ds-btn{box-sizing:border-box;font-family:-apple-system, BlinkMacSystemFont, \"Helvetica Neue\", \"Segoe UI\", system-ui, sans-serif;color:var(--label,#15263c);letter-spacing:-.012em;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;  min-height:44px;padding:9px 18px;font-size:.9375rem;line-height:1.3;font-weight:570;  border:0;border-radius:100px;background:var(--face,rgb(255 255 255 / 54%));box-shadow:var(--hairline,inset 0 1.5px 1px var(--shine,rgb(255 255 255 / 88%)),inset 0 -1px 1px var(--rim,rgb(255 255 255 / 57%)),inset 0 0 0 1px var(--rim,rgb(255 255 255 / 57%))),var(--depth,0 4px 14px rgb(27 55 86 / 9%),0 1px 3px rgb(32 69 100 / 7%));transition:transform .18s var(--ease,cubic-bezier(.2,.8,.25,1)),background-color .18s,color .18s,box-shadow .18s;background:transparent;box-shadow:none;flex:1;border-radius:inherit;padding:9px 20px}.ds-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;width:19px;height:19px}.ds-btn[aria-pressed=true]{background:var(--pressed,rgb(255 255 255 / 86%));box-shadow:var(--hairline,inset 0 1.5px 1px var(--shine,rgb(255 255 255 / 88%)),inset 0 -1px 1px var(--rim,rgb(255 255 255 / 57%)),inset 0 0 0 1px var(--rim,rgb(255 255 255 / 57%))),var(--depth,0 4px 14px rgb(27 55 86 / 9%),0 1px 3px rgb(32 69 100 / 7%))}.ds-btn:hover{background-color:var(--face,rgb(255 255 255 / 54%))}.ds-btn:focus-visible{outline:3px solid var(--accent-text,#154e99);outline-offset:3px;}.ds-btn:active:not(:disabled){transform:scale(.96)}@media(prefers-reduced-motion:reduce){.ds-btn:active:not(:disabled){transform:none}}"
+    },
+    {
+      "name": "Place pin",
+      "kind": "custom",
+      "refersTo": "place",
+      "description": "Reveal a location.",
+      "html": "<button class=\"ds-btn\" aria-label=\"Delhi\" aria-pressed=\"false\"><svg viewBox=\"0 0 38 48\" aria-hidden=\"true\"><defs><linearGradient id=\"pinGlass\" x2=\".4\" y2=\"1\"><stop stop-color=\"#80c9ff\"/><stop offset=\".38\" stop-color=\"#458ef4\"/><stop offset=\"1\" stop-color=\"#1556c5\"/></linearGradient></defs><path d=\"M19 46C17 42 2 27 2 18a17 17 0 0 1 34 0c0 9-15 24-17 28Z\" fill=\"url(#pinGlass)\" stroke=\"#e6f4ff\" stroke-width=\"1.5\"/>\n            <circle cx=\"19\" cy=\"18\" r=\"6\" fill=\"white\"/></svg><span>Delhi</span></button>",
+      "css": ".ds-btn{box-sizing:border-box;font-family:-apple-system, BlinkMacSystemFont, \"Helvetica Neue\", \"Segoe UI\", system-ui, sans-serif;color:var(--label,#15263c);letter-spacing:-.012em;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;  min-height:44px;padding:9px 18px;font-size:.9375rem;line-height:1.3;font-weight:570;  border:0;border-radius:100px;background:var(--face,rgb(255 255 255 / 54%));box-shadow:var(--hairline,inset 0 1.5px 1px var(--shine,rgb(255 255 255 / 88%)),inset 0 -1px 1px var(--rim,rgb(255 255 255 / 57%)),inset 0 0 0 1px var(--rim,rgb(255 255 255 / 57%))),var(--depth,0 4px 14px rgb(27 55 86 / 9%),0 1px 3px rgb(32 69 100 / 7%));transition:transform .18s var(--ease,cubic-bezier(.2,.8,.25,1)),background-color .18s,color .18s,box-shadow .18s;position:relative;display:grid;place-items:center;width:44px;min-height:48px;padding:0;background:transparent;box-shadow:none;margin-top:42px}.ds-btn svg{width:36px;filter:drop-shadow(0 4px 4px #0d458d44);transition:transform .2s var(--ease,cubic-bezier(.2,.8,.25,1));}.ds-btn:hover svg{transform:translateY(-4px)}.ds-btn span{display:none;position:absolute;bottom:100%;background:var(--bg-cell,#f8fbff);box-shadow:var(--depth,0 4px 14px rgb(27 55 86 / 9%),0 1px 3px rgb(32 69 100 / 7%));padding:8px 14px;border-radius:16px}.ds-btn:is(:hover,:focus-visible,[aria-pressed=true]) span{display:block}.ds-btn:focus-visible{outline:3px solid var(--accent-text,#154e99);outline-offset:3px;}.ds-btn:active:not(:disabled){transform:scale(.96)}@media(prefers-reduced-motion:reduce){.ds-btn:active:not(:disabled){transform:none}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The glass atlas",
+    "overview": "Misty ridges sit behind a translucent map of India. Blue pins and fine state boundaries keep the geography legible as the landscape shifts from daylight to night.\n\nThe chapter list shares one sheet. Each row pairs a landscape thumbnail with the chapter name and progress. A stronger frost behind questions and dialogs gives longer text a steadier background.",
+    "keyCharacteristics": [
+      "One continuous landscape behind the map and controls.",
+      "Inset highlights on curved edges.",
+      "Deep blue for the main action."
+    ],
+    "rules": [],
+    "dos": [
+      "Do keep a 44px minimum button height for touch.",
+      "Do reveal place names on keyboard focus as well as hover."
+    ],
+    "donts": [
+      "Don't give individual chapter rows their own shadow.",
+      "Don't rely on translucency to show a selected subject in high contrast."
+    ]
+  }
+}
