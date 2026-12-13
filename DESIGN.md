@@ -248,6 +248,8 @@ Use 8px corners on buttons, inputs and zoom controls, 10px on segmented tracks, 
 - **Subjects** sit directly in the header. The current subject has a 2px underline and weight 580. Use inset segmented controls for appearance, question mode and match timing.
 - **Chapters** share one surface. Pair a 48 × 44px line drawing with the chapter name, question count or progress, and a trailing chevron. Hover or keyboard focus previews dots and shaded states without changing zoom. At 860px and below or with a coarse pointer, a separate 44px button pins the preview. Escape clears it.
 - **Map controls** sit over a 17px dot grid. Keep state boundaries 1px wide through zoom. Show keyboard instructions when the map gains keyboard focus. Place pins narrow from 31px to 22px on stacked layouts. They lift 3px on hover. At 570px and below, reveal the name on hover, focus or press.
+- **Subject tabs** share one 2px underline that slides and resizes over 290ms. Align it immediately on first load or resize.
+- **Content lists** fade in and rise 8px over 380ms with ease-out. Space row starts 70ms apart and cap the delay at 280ms. Keep focused rows visible and avoid replaying entrances on background refresh. Skip both list and tab motion for reduced motion.
 - **Quiz entry** moves the selected chapter name into the desktop question panel over 310ms. Fade the other parts in over 280ms, moving 16px horizontally on desktop or 8px vertically on small screens. Stagger starts by 24ms up to 72ms. Skip these animations for reduced motion.
 - **Dialogs** use 28px padding, reduced to 22px on stacked layouts. The standard width caps at 440px and the leaderboard at 510px. The 1v1 drawer opens from the right at up to 460px wide.
 

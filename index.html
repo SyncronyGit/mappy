@@ -126,10 +126,27 @@ header {
 .brand {font-size:1.5rem;font-weight:660;letter-spacing:-.04em;gap:9px;padding:0}
 .brand:disabled {opacity:1}
 .brand svg {width:30px;height:30px}
-#subject {display:flex;min-width:0;flex-wrap:wrap;align-self:stretch;gap:22px}
+#subject {position:relative;display:flex;min-width:0;flex-wrap:wrap;align-self:stretch;gap:22px}
 #subject button {padding-inline:2px;border-radius:0;position:relative;color:var(--muted);font-weight:500}
 #subject button[aria-pressed=true] {color:var(--ink);font-weight:580}
-#subject button[aria-pressed=true]::after {content:"";position:absolute;bottom:-1px;inset-inline:0;height:2px;background:currentColor}
+.subject-line {
+  position:absolute;top:0;left:0;width:1px;height:2px;pointer-events:none;
+  background:currentColor;transform-origin:left;transform:scaleX(0);
+}
+@media(prefers-reduced-motion:no-preference) {
+  .subject-line.moving {transition:transform 290ms cubic-bezier(.22,.8,.25,1)}
+  :is(.chapter-row,.review-list[open] li,.about[open] .about-stats>div,#prefs[open]>label,.new-row) {
+    animation:row-in 380ms ease-out backwards;
+    animation-delay:280ms;
+    &:nth-of-type(1) {animation-delay:0ms}
+    &:nth-of-type(2) {animation-delay:70ms}
+    &:nth-of-type(3) {animation-delay:140ms}
+    &:nth-of-type(4) {animation-delay:210ms}
+    /* Keep keyboard focus visible without restarting the entrance on blur. */
+    &:focus-within {opacity:1!important;translate:none!important}
+  }
+}
+@keyframes row-in {from {opacity:0;translate:0 8px}}
 .header-tools {margin-left:auto;gap:2px;flex-wrap:wrap;justify-content:flex-end;min-width:0}
 .header-tools .circle,header summary {color:var(--muted)}
 #duelButton {padding:7px 14px;border:1px solid var(--edge);min-height:36px;box-shadow:var(--depth)}
@@ -650,6 +667,7 @@ body.matching :is(.brand,#xpButton):disabled {opacity:1}
   <nav id="subject" aria-label="Subject">
     <button data-subject="Geography" onclick="changeSubject('Geography')"><svg aria-hidden="true" class="icon"><use href="#globe"/></svg>Geography</button>
     <button data-subject="History" onclick="changeSubject('History')"><svg aria-hidden="true" class="icon"><use href="#museum"/></svg>History</button>
+    <span class="subject-line" aria-hidden="true"></span>
   </nav>
   <div class="header-tools">
     <button id="duelButton" aria-haspopup="dialog" title="1v1 lobby"><svg class="icon" aria-hidden="true"><use href="#swords"/></svg><span>1v1</span></button>
@@ -926,6 +944,17 @@ const savedSettings=read('settings',{});
 const themeOptions=[...document.querySelectorAll('input[name="theme"]')];
 const systemTheme=window.matchMedia('(prefers-color-scheme: dark)');
 const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+const subjectLine=$('.subject-line');
+function alignSubject(animate=false){
+  const tab=$('#subject [aria-pressed=true]');
+  if(!tab?.offsetWidth)return;
+  const transform=`translate(${tab.offsetLeft}px,${tab.offsetTop+tab.offsetHeight-1}px) scaleX(${tab.offsetWidth})`;
+  if(subjectLine.style.transform===transform)return;
+  subjectLine.classList.toggle('moving',animate&&!!subjectLine.style.transform);
+  subjectLine.style.transform=transform;
+}
+const subjectSize=new ResizeObserver(()=>alignSubject());
+document.querySelectorAll('#subject,#subject button').forEach(el=>subjectSize.observe(el));
 const settings={shuffle:true,timed:true,names:false,seconds:25,...savedSettings};
 settings.theme=themeOptions.some(option=>option.value===savedSettings.theme)?savedSettings.theme
  :typeof savedSettings.dark==='boolean'?(savedSettings.dark?'dark':'light'):'system';
@@ -1256,6 +1285,7 @@ function home(){
     ${map(null,'',true)}
   </div>`;
   wireMap(false);
+  alignSubject(true);
   wirePreviews();
 }
 function goHome(){
@@ -1823,9 +1853,11 @@ function syncScore(){
 async function refreshBoard(){
  try{
  const rows=(await rpc('mappy_board')).filter(player=>player.xp>0);
+ const entering=!$('#rankList').childElementCount;
  $('#rankList').replaceChildren(...rows.map(p=>{
  const li=document.createElement('li'),points=document.createElement('b');
  const xpLabel = p.xp >= 1200 ? `${Math.round(p.xp / 100) / 10}k` : p.xp;
+ if(entering)li.className='new-row';
  li.textContent=p.name+(p.id===player.id?' (you)':'');
  points.textContent=`${xpLabel} XP`;
  li.append(points);return li;
@@ -1834,7 +1866,7 @@ async function refreshBoard(){
  }catch{$('#shareStatus').textContent='Couldn’t load scores. Check your connection.'}
 }
 function openBoard(){
- if(!player||duel.playing())return;pauseClock();showSheet($('#xpBoard'));
+ if(!player||duel.playing())return;pauseClock();$('#rankList').replaceChildren();showSheet($('#xpBoard'));
  $('#joinBoard').textContent=!player.name?'Add a nickname':player.joined?'Leave leaderboard':'Join leaderboard';
  $('#shareStatus').textContent='Loading scores…';syncScore().catch(()=>{}).then(refreshBoard);
  boardPoll=setInterval(refreshBoard,15000);
@@ -2118,7 +2150,7 @@ const duel=(()=>{
         expand(!!own());
       }
       if(changed){
-        seats();
+        seats(first);
         if(!first)message();
       }
       if((edited||first)&&!drag)paintPlaylist();
@@ -2160,11 +2192,11 @@ const duel=(()=>{
     reset();lobby.close();button.focus({preventScroll:true});
   }
   $('#leaveRoom').onclick=$('#forfeit').onclick=leave;
-  function seats(){
+  function seats(first){
     $('#joinForm').hidden=room.names.length===2;
     $('#seats').replaceChildren(...[0,1].map(i=>{
       const name=room.names[i],el=document.createElement('div');
-      el.className='competitor';
+      el.className=first?'competitor new-row':'competitor';
       el.innerHTML='<span class="initial" aria-hidden="true"></span><div><strong></strong><small></small></div>';
       el.querySelector('.initial').classList.toggle('empty',!name);
       el.querySelector('.initial').textContent=name?Array.from(name)[0].toUpperCase():'?';
@@ -2216,7 +2248,7 @@ const duel=(()=>{
   function expand(show){
     $('#playlistToggle').setAttribute('aria-expanded',show);
     $('#playlist').hidden=!show;
-    if(show&&!reducedMotion.matches)$('#playlist').animate?.([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:175});
+    if(show)for(const row of queue.children)row.classList.add('new-row');
   }
   $('#playlistToggle').onclick=()=>expand($('#playlist').hidden);
   function paintPlaylist(){
@@ -2237,7 +2269,8 @@ const duel=(()=>{
     queue.dataset.seat=room.seat;
     const focus=queue.contains(document.activeElement)?document.activeElement.closest('li'):null;
     const index=[...queue.children].indexOf(focus);
-    queue.innerHTML=playlist.map((id,i)=>`<li data-id="${id}">
+    const existing=new Set([...queue.children].map(row=>Number(row.dataset.id)));
+    queue.innerHTML=playlist.map((id,i)=>`<li data-id="${id}" class="${existing.has(id)?'':'new-row'}">
       ${own()?'<small>'+(i+1)+'</small>':`<button class="quiet handle" aria-label="Move ${titles[id]} up or down" aria-keyshortcuts="ArrowUp ArrowDown" title="Drag or use the arrow keys">${icon('grip')}</button>`}
       <strong>${titles[id]}</strong>
       ${own()?'':`<button class="quiet" aria-label="Remove ${titles[id]}" data-remove="${id}">${icon('cross')}</button>`}

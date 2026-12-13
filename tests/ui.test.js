@@ -85,3 +85,34 @@ test('touch previews, labels and map answers work with reduced motion', async t=
     assert.equal(overflow,0,'Overflow at '+width);
   }
 });
+
+test('subject underline follows the active tab and list motion respects reduced motion', async t=>{
+  const page=await practice(t,{viewport:{width:1280,height:800}});
+  await page.fill('#nickname','Mira');
+  await page.click('#nickSubmit');
+  const switchTo=subject=>page.evaluate(subject=>{
+    document.querySelector('[data-subject="'+subject+'"]').click();
+    return {
+      line:document.querySelector('.subject-line').getAnimations().map(a=>a.transitionProperty),
+      delays:[...document.querySelectorAll('.chapters .chapter-row')].flatMap(row=>
+        row.getAnimations().map(a=>a.effect.getTiming().delay))
+    };
+  },subject);
+  const aligned=async()=>{
+    const tab=await page.locator('#subject [aria-pressed=true]').boundingBox();
+    const line=await page.locator('.subject-line').boundingBox();
+    assert.ok(Math.abs(tab.x-line.x)<1 && Math.abs(tab.width-line.width)<1);
+    assert.ok(Math.abs(tab.y+tab.height-line.y-1)<1);
+  };
+  await aligned();
+  assert.deepEqual(await switchTo('History'),{line:['transform'],delays:[0,70]});
+  await page.evaluate(()=>Promise.all(document.getAnimations().map(a=>a.finished)));
+  await aligned();
+  await page.emulateMedia({reducedMotion:'reduce',colorScheme:'dark'});
+  await page.setViewportSize({width:375,height:812});
+  await page.waitForFunction(()=>Math.abs(document.querySelector('.subject-line').getBoundingClientRect().left-
+    document.querySelector('#subject [aria-pressed=true]').getBoundingClientRect().left)<1);
+  await aligned();
+  assert.deepEqual(await switchTo('Geography'),{line:[],delays:[]});
+  await aligned();
+});
