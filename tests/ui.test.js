@@ -135,3 +135,40 @@ test('advancing a quiz never adds viewport scrollbars during entry', async t=>{
   });
   assert.deepEqual(overflow,[]);
 });
+
+test('a taken leaderboard name can be retried without saving a failed join',async t=>{
+  const page=await practice(t,{});
+  await page.route('**/mappy_sync',route=>route.fulfill({
+    status:409,json:{code:'23505'},headers:{'Access-Control-Allow-Origin':'*'}
+  }));
+  await page.fill('#nickname','Mira');
+  await page.check('#joinByDefault');
+  await page.click('#nickSubmit');
+  await page.waitForSelector('#nickError');
+  assert.match(await page.textContent('#nickError'),/taken/);
+  assert.equal(await page.evaluate(()=>localStorage.getItem('fieldatlas2.player')),null);
+  await page.unroute('**/mappy_sync');
+  await page.fill('#nickname','Mira2');
+  await page.click('#nickSubmit');
+  await page.waitForSelector('#xpButton');
+  assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('fieldatlas2.player')).name),'Mira2');
+});
+
+test('joining later with a taken name keeps XP private until retry succeeds',async t=>{
+  const page=await practice(t,{});
+  await page.fill('#nickname','Mira');
+  await page.click('#nickSubmit');
+  await page.click('#xpButton');
+  await page.route('**/mappy_sync',route=>route.fulfill({
+    status:409,json:{code:'23505'},headers:{'Access-Control-Allow-Origin':'*'}
+  }));
+  await page.click('#joinBoard');
+  await page.waitForSelector('#nickError');
+  const profile=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('fieldatlas2.player')));
+  assert.equal((await profile()).joined,false);
+  await page.unroute('**/mappy_sync');
+  await page.fill('#nickname','Mira2');
+  await page.click('#nickSubmit');
+  await page.waitForSelector('#nicknameBox',{state:'hidden'});
+  assert.equal((await profile()).joined,true);
+});

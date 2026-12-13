@@ -40,3 +40,9 @@ npm test
 ```
 
 Set `CHROMIUM_PATH` to use an installed Chromium executable. For design work, install the project skill with `npx impeccable@4.13.11 install --project --providers=codex`. Reload Codex and review the project hooks in `/hooks`. The shared hook settings and design context are checked in. The downloaded skill and per-user consent stay local.
+
+### Leaderboard nicknames
+
+Deploy the updated client and run `20261213164000_unique_leaderboard_names.sql` in one transaction on the existing Supabase leaderboard. Names are unique across all shared scores, including zero XP, ignoring case and repeated or surrounding whitespace. Leaving releases the name. Private profiles can still use any allowed nickname.
+
+For existing duplicates the highest XP keeps the name (lowest ID breaks ties). Other entries retain their XP and get the first available numeric suffix starting at 2. Affected browsers can choose another nickname in settings to resume syncing.

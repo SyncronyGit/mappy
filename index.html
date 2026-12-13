@@ -1747,6 +1747,10 @@ function awardXP(run=session,chapterKey=runKey(mode)){
 let boardPoll=null, writes=Promise.resolve();
 async function rpc(name,args={}){
  const res=await fetch('https://jlurtfegsswkmkevreea.supabase.co/rest/v1/rpc/'+name,{method:'POST',headers:{apikey:'sb_publishable_qWnImnH0MzuzROsinQJVtQ_6lCZvzG6','Content-Type':'application/json'},body:JSON.stringify(args),signal:AbortSignal.timeout(12000)});
+ if(name==='mappy_sync' && res.status===409){
+   const detail=await res.json();
+   if(detail.code==='23505')throw Object.assign(new Error('That nickname is taken. Choose another one.'),{code:detail.code});
+ }
  if(!res.ok)throw Error('Request failed ('+res.status+')');
  const body=await res.text();return body?JSON.parse(body):null;
 }
@@ -1847,9 +1851,9 @@ function nicknameBlocked(name){
  return /nigg(?:er|a)|fagg(?:ot|it)|trann(?:y|ie)|chink|gook|retard|beaner|wetback|cocksuck|fuck/.test(compact) || /^(?:fag|dyke|kike|spic|coon|paki|tard|twat|cunt|bitch|shit)(?:s|es)?$/.test(compact) || /^(?:fag|dyke|kike|spic|coon|paki|tard|twat|cunt|bitch|shit)(?:s|es)?$/.test(plain.replace(/[^a-z]/g,''))
    || /(^|[^a-z0-9])(?:fag|dyke|kike|spic|coon|paki|tard|twat|cunt|bitch|shit)(?:s|es)?[0-9]*(?=$|[^a-z0-9])/.test(plain) || /(^|[^a-z0-9])(?:fag|dyke|kike|spic|coon|paki|tard|twat|cunt|bitch|shit)(?:s|es)?[0-9]*(?=$|[^a-z0-9])/.test(folded);
 }
-function syncScore(){
- if(!player?.joined)return Promise.resolve();
- const args={p_id:player.id,p_token:player.boardToken,p_name:player.name,p_xp:player.xp};
+function syncScore(profile=player){
+ if(!profile?.joined)return Promise.resolve();
+ const args={p_id:profile.id,p_token:profile.boardToken,p_name:profile.name,p_xp:profile.xp};
  writes=writes.catch(()=>{}).then(()=>rpc('mappy_sync',args));return writes;
 }
 async function refreshBoard(){
@@ -1870,7 +1874,10 @@ async function refreshBoard(){
 function openBoard(){
  if(!player||duel.playing())return;pauseClock();$('#rankList').replaceChildren();showSheet($('#xpBoard'));
  $('#joinBoard').textContent=!player.name?'Add a nickname':player.joined?'Leave leaderboard':'Join leaderboard';
- $('#shareStatus').textContent='Loading scores…';syncScore().catch(()=>{}).then(refreshBoard);
+ $('#shareStatus').textContent='Loading scores…';syncScore().then(refreshBoard,async err=>{
+   await refreshBoard();
+   if(err.code==='23505')$('#shareStatus').textContent=err.message+' Change your nickname in settings.';
+ });
  boardPoll=setInterval(refreshBoard,15000);
 }
 async function leaveBoard(){
@@ -1888,10 +1895,23 @@ async function toggleMembership(){
  const btn=$('#joinBoard');btn.disabled=true;
  try{
  if(player.joined){await leaveBoard()}else{
- player.boardToken??=crypto.randomUUID();player.joined=true;save('player',player);await syncScore();
+ player.boardToken??=crypto.randomUUID();
+ save('player',player);
+ await syncScore({...player,joined:true});
+ player.joined=true;
+ save('player',player);
  }
  await refreshBoard();
- }catch{$('#shareStatus').textContent='Connection issue. Reopen the leaderboard to retry.'}
+ }catch(err){
+   if(err.code==='23505'){
+     $('#xpBoard').close();
+     pickNickname();
+     $('#nickJoinChoice').hidden=false;
+     $('#joinByDefault').checked=true;
+     showNicknameError(err.message);
+     return;
+   }
+   $('#shareStatus').textContent='Connection issue. Reopen the leaderboard to retry.'}
  finally{btn.disabled=false;btn.textContent=player.joined?'Leave leaderboard':'Join leaderboard'}
 }
 $('#xpBoard').addEventListener('close',()=>{clearInterval(boardPoll);resumeClock()});
@@ -1936,7 +1956,8 @@ function continueAsGuest(){
  importScore();
 }
 nickBox.addEventListener('cancel',event=>{
- if(!player){event.preventDefault();continueAsGuest()}
+ if($('#nickSubmit').disabled)event.preventDefault();
+ else if(!player){event.preventDefault();continueAsGuest()}
  else if($('#cancelNickname').hidden)event.preventDefault();
 });
 nickBox.addEventListener('close',resumeClock);
@@ -1946,7 +1967,7 @@ nickInput.addEventListener('invalid',event=>{
  nickInput.focus();
 });
 nickInput.addEventListener('input',()=>showNicknameError());
-$('#nickForm').onsubmit=e=>{
+$('#nickForm').onsubmit=async e=>{
  e.preventDefault();
  const name=nickInput.value.trim();
  if(!name || nicknameBlocked(name)){
@@ -1954,16 +1975,24 @@ $('#nickForm').onsubmit=e=>{
    nickInput.focus();
    return;
  }
- if(!player)player={id:crypto.randomUUID(),xp:0,joined:false};
- if(!player.name){
-   player.joined=$('#joinByDefault').checked;
-   if(player.joined)player.boardToken=crypto.randomUUID();
+ const next=player?{...player,name}:{id:crypto.randomUUID(),xp:0,name};
+ if(!$('#nickJoinChoice').hidden)next.joined=$('#joinByDefault').checked;
+ if(next.joined){
+   next.boardToken??=crypto.randomUUID();
+   const controls=Array.from(e.currentTarget.elements);
+   controls.forEach(control=>control.disabled=true);
+   try{await syncScore(next)}
+   catch(err){
+     showNicknameError(err.code==='23505'?err.message:'Couldn’t save your nickname. Check your connection and retry.');
+     return;
+   }finally{
+     controls.forEach(control=>control.disabled=false);
+   }
  }
- player.name=name;
+ player=next;
  save('player',player);
  finishNickname();
  displayXP();
- if(player.joined)syncScore().catch(()=>{});
  importScore();
 };
 window.addEventListener('hashchange',()=>{if(player&&!nickBox.open&&!$('#xpBoard').open)importScore()});
