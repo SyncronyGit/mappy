@@ -162,6 +162,8 @@ body:has(.welcome) header {gap:16px}
 
 /* The map and the active task share a single, stable split. */
 main {flex:1;display:grid;grid-template-columns:minmax(0,1fr)}
+/* Contain sliding panels without creating a scroll container for the sticky map. */
+.workspace:is(.home,.game) {overflow:clip}
 .workspace {display:grid;grid-template-columns:minmax(0,1fr) clamp(438px,40%,700px);align-items:center}
 .panel {min-width:0;overflow-wrap:anywhere}
 .library,.practice,.welcome {width:100%;max-width:640px;padding:36px var(--inset) max(36px,env(safe-area-inset-bottom));margin:auto;min-width:0}

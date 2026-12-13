@@ -116,3 +116,22 @@ test('subject underline follows the active tab and list motion respects reduced 
   assert.deepEqual(await switchTo('Geography'),{line:[],delays:[]});
   await aligned();
 });
+
+test('advancing a quiz never adds viewport scrollbars during entry', async t=>{
+  const page=await practice(t,{viewport:{width:1280,height:800},colorScheme:'dark'});
+  await page.fill('#nickname','Mira');
+  await page.click('#nickSubmit');
+  await page.click('.chapter');
+  await page.click('button[onclick="grade(true)"]');
+  const overflow=await page.evaluate(async()=>{
+    advance();
+    const root=document.documentElement;
+    const frames=[];
+    do {
+      frames.push([root.scrollWidth-innerWidth,root.scrollHeight-innerHeight]);
+      await new Promise(requestAnimationFrame);
+    } while(document.querySelector('.practice').getAnimations().length);
+    return frames.filter(([x,y])=>x>0||y>0);
+  });
+  assert.deepEqual(overflow,[]);
+});
