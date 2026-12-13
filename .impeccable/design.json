@@ -1,267 +1,531 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-12T11:09:34.299496+00:00",
+  "generatedAt": "2026-12-13T15:00:31.442620+00:00",
   "title": "Design System: Mapsy",
   "extensions": {
     "colorMeta": {
-      "accent-fill": {
+      "ink": {
         "role": "primary",
-        "displayName": "Action blue",
-        "canonical": "#205ebf",
-        "tonalRamp": [
-          "oklch(15% 0.043 260)",
-          "oklch(26% 0.094 260)",
-          "oklch(38% 0.146 260)",
-          "oklch(50% 0.170 260)",
-          "oklch(62% 0.158 260)",
-          "oklch(74% 0.121 260)",
-          "oklch(86% 0.068 260)",
-          "oklch(95% 0.026 260)"
-        ]
-      },
-      "accent-text": {
-        "role": "primary",
-        "displayName": "Link blue",
-        "canonical": "#154e99",
-        "tonalRamp": [
-          "oklch(15% 0.035 257)",
-          "oklch(26% 0.077 257)",
-          "oklch(38% 0.120 257)",
-          "oklch(50% 0.140 257)",
-          "oklch(62% 0.130 257)",
-          "oklch(74% 0.099 257)",
-          "oklch(86% 0.056 257)",
-          "oklch(95% 0.021 257)"
-        ]
-      },
-      "label": {
-        "role": "neutral",
         "displayName": "Ink",
-        "canonical": "#15263c",
+        "canonical": "#151515",
         "tonalRamp": [
-          "oklch(15% 0.011 253)",
-          "oklch(26% 0.025 253)",
-          "oklch(38% 0.039 253)",
-          "oklch(50% 0.045 253)",
-          "oklch(62% 0.042 253)",
-          "oklch(74% 0.032 253)",
-          "oklch(86% 0.018 253)",
-          "oklch(95% 0.007 253)"
+          "oklch(15% 0 0)",
+          "oklch(26% 0 0)",
+          "oklch(38% 0 0)",
+          "oklch(50% 0 0)",
+          "oklch(62% 0 0)",
+          "oklch(74% 0 0)",
+          "oklch(86% 0 0)",
+          "oklch(95% 0 0)"
         ]
       },
-      "label-2": {
+      "paper": {
         "role": "neutral",
-        "displayName": "Slate",
-        "canonical": "#374a61",
+        "displayName": "Paper",
+        "canonical": "#fff",
         "tonalRamp": [
-          "oklch(15% 0.011 250)",
-          "oklch(26% 0.025 250)",
-          "oklch(38% 0.039 250)",
-          "oklch(50% 0.045 250)",
-          "oklch(62% 0.042 250)",
-          "oklch(74% 0.032 250)",
-          "oklch(86% 0.018 250)",
-          "oklch(95% 0.007 250)"
+          "oklch(15% 0 0)",
+          "oklch(26% 0 0)",
+          "oklch(38% 0 0)",
+          "oklch(50% 0 0)",
+          "oklch(62% 0 0)",
+          "oklch(74% 0 0)",
+          "oklch(86% 0 0)",
+          "oklch(95% 0 0)"
         ]
       },
-      "bg-grouped": {
+      "muted": {
         "role": "neutral",
-        "displayName": "Mist",
-        "canonical": "#e4eef7",
+        "displayName": "Supporting text",
+        "canonical": "#616161",
         "tonalRamp": [
-          "oklch(15% 0.007 245)",
-          "oklch(26% 0.017 245)",
-          "oklch(38% 0.026 245)",
-          "oklch(50% 0.030 245)",
-          "oklch(62% 0.028 245)",
-          "oklch(74% 0.021 245)",
-          "oklch(86% 0.012 245)",
-          "oklch(95% 0.004 245)"
+          "oklch(15% 0 0)",
+          "oklch(26% 0 0)",
+          "oklch(38% 0 0)",
+          "oklch(50% 0 0)",
+          "oklch(62% 0 0)",
+          "oklch(74% 0 0)",
+          "oklch(86% 0 0)",
+          "oklch(95% 0 0)"
         ]
       },
-      "bg-cell": {
+      "subtle": {
         "role": "neutral",
-        "displayName": "Ice",
-        "canonical": "#f8fbff",
+        "displayName": "Subtle fill",
+        "canonical": "#f4f4f4",
         "tonalRamp": [
-          "oklch(15% 0.003 248)",
-          "oklch(26% 0.007 248)",
-          "oklch(38% 0.010 248)",
-          "oklch(50% 0.012 248)",
-          "oklch(62% 0.011 248)",
-          "oklch(74% 0.009 248)",
-          "oklch(86% 0.005 248)",
-          "oklch(95% 0.002 248)"
+          "oklch(15% 0 0)",
+          "oklch(26% 0 0)",
+          "oklch(38% 0 0)",
+          "oklch(50% 0 0)",
+          "oklch(62% 0 0)",
+          "oklch(74% 0 0)",
+          "oklch(86% 0 0)",
+          "oklch(95% 0 0)"
         ]
       },
-      "success": {
-        "role": "secondary",
-        "displayName": "Pine",
-        "canonical": "#095538",
+      "rule": {
+        "role": "neutral",
+        "displayName": "Divider",
+        "canonical": "#e5e5e5",
         "tonalRamp": [
-          "oklch(15% 0.028 163)",
-          "oklch(26% 0.061 163)",
-          "oklch(38% 0.095 163)",
-          "oklch(50% 0.110 163)",
-          "oklch(62% 0.102 163)",
-          "oklch(74% 0.078 163)",
-          "oklch(86% 0.044 163)",
-          "oklch(95% 0.017 163)"
+          "oklch(15% 0 0)",
+          "oklch(26% 0 0)",
+          "oklch(38% 0 0)",
+          "oklch(50% 0 0)",
+          "oklch(62% 0 0)",
+          "oklch(74% 0 0)",
+          "oklch(86% 0 0)",
+          "oklch(95% 0 0)"
         ]
       },
-      "error": {
-        "role": "secondary",
-        "displayName": "Brick",
-        "canonical": "#962d27",
+      "edge": {
+        "role": "neutral",
+        "displayName": "Control edge",
+        "canonical": "#d6d6d6",
         "tonalRamp": [
-          "oklch(15% 0.037 28)",
-          "oklch(26% 0.083 28)",
-          "oklch(38% 0.129 28)",
-          "oklch(50% 0.150 28)",
-          "oklch(62% 0.140 28)",
-          "oklch(74% 0.106 28)",
-          "oklch(86% 0.060 28)",
-          "oklch(95% 0.022 28)"
+          "oklch(15% 0 0)",
+          "oklch(26% 0 0)",
+          "oklch(38% 0 0)",
+          "oklch(50% 0 0)",
+          "oklch(62% 0 0)",
+          "oklch(74% 0 0)",
+          "oklch(86% 0 0)",
+          "oklch(95% 0 0)"
+        ]
+      },
+      "field": {
+        "role": "neutral",
+        "displayName": "Field border",
+        "canonical": "#858585",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(26% 0 0)",
+          "oklch(38% 0 0)",
+          "oklch(50% 0 0)",
+          "oklch(62% 0 0)",
+          "oklch(74% 0 0)",
+          "oklch(86% 0 0)",
+          "oklch(95% 0 0)"
+        ]
+      },
+      "hover": {
+        "role": "primary",
+        "displayName": "Primary hover",
+        "canonical": "#333",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(26% 0 0)",
+          "oklch(38% 0 0)",
+          "oklch(50% 0 0)",
+          "oklch(62% 0 0)",
+          "oklch(74% 0 0)",
+          "oklch(86% 0 0)",
+          "oklch(95% 0 0)"
+        ]
+      },
+      "canvas": {
+        "role": "neutral",
+        "displayName": "Map canvas",
+        "canonical": "#f8f8f8",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(26% 0 0)",
+          "oklch(38% 0 0)",
+          "oklch(50% 0 0)",
+          "oklch(62% 0 0)",
+          "oklch(74% 0 0)",
+          "oklch(86% 0 0)",
+          "oklch(95% 0 0)"
+        ]
+      },
+      "dot": {
+        "role": "neutral",
+        "displayName": "Grid dot",
+        "canonical": "#dadada",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(26% 0 0)",
+          "oklch(38% 0 0)",
+          "oklch(50% 0 0)",
+          "oklch(62% 0 0)",
+          "oklch(74% 0 0)",
+          "oklch(86% 0 0)",
+          "oklch(95% 0 0)"
+        ]
+      },
+      "land": {
+        "role": "neutral",
+        "displayName": "Land",
+        "canonical": "#fff",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(26% 0 0)",
+          "oklch(38% 0 0)",
+          "oklch(50% 0 0)",
+          "oklch(62% 0 0)",
+          "oklch(74% 0 0)",
+          "oklch(86% 0 0)",
+          "oklch(95% 0 0)"
+        ]
+      },
+      "coast": {
+        "role": "neutral",
+        "displayName": "Coastline",
+        "canonical": "#ddd",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(26% 0 0)",
+          "oklch(38% 0 0)",
+          "oklch(50% 0 0)",
+          "oklch(62% 0 0)",
+          "oklch(74% 0 0)",
+          "oklch(86% 0 0)",
+          "oklch(95% 0 0)"
+        ]
+      },
+      "border": {
+        "role": "neutral",
+        "displayName": "State border",
+        "canonical": "#828282",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(26% 0 0)",
+          "oklch(38% 0 0)",
+          "oklch(50% 0 0)",
+          "oklch(62% 0 0)",
+          "oklch(74% 0 0)",
+          "oklch(86% 0 0)",
+          "oklch(95% 0 0)"
+        ]
+      },
+      "marked": {
+        "role": "neutral",
+        "displayName": "Selected state",
+        "canonical": "#505050",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(26% 0 0)",
+          "oklch(38% 0 0)",
+          "oklch(50% 0 0)",
+          "oklch(62% 0 0)",
+          "oklch(74% 0 0)",
+          "oklch(86% 0 0)",
+          "oklch(95% 0 0)"
+        ]
+      },
+      "compass": {
+        "role": "neutral",
+        "displayName": "Compass shade",
+        "canonical": "#a3a3a3",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(26% 0 0)",
+          "oklch(38% 0 0)",
+          "oklch(50% 0 0)",
+          "oklch(62% 0 0)",
+          "oklch(74% 0 0)",
+          "oklch(86% 0 0)",
+          "oklch(95% 0 0)"
+        ]
+      },
+      "mist": {
+        "role": "neutral",
+        "displayName": "Backdrop",
+        "canonical": "rgb(0 0 0 / 38%)",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(26% 0 0)",
+          "oklch(38% 0 0)",
+          "oklch(50% 0 0)",
+          "oklch(62% 0 0)",
+          "oklch(74% 0 0)",
+          "oklch(86% 0 0)",
+          "oklch(95% 0 0)"
         ]
       }
     },
     "typographyMeta": {
       "heading": {
         "displayName": "Heading",
-        "purpose": "Chapter library heading."
+        "purpose": "Library and welcome headings."
+      },
+      "prompt": {
+        "displayName": "Prompt",
+        "purpose": "Question text."
       },
       "title": {
         "displayName": "Title",
-        "purpose": "Dialog titles."
+        "purpose": "Dialog headings."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "Instructions and answers."
+        "purpose": "Instructions and fields."
+      },
+      "chapter": {
+        "displayName": "Chapter",
+        "purpose": "Chapter names."
       },
       "button": {
         "displayName": "Button",
-        "purpose": "Controls and subject labels."
+        "purpose": "Standard actions."
+      },
+      "detail": {
+        "displayName": "Detail",
+        "purpose": "Chapter progress and question counts."
+      },
+      "primary": {
+        "displayName": "Primary",
+        "purpose": "Primary action labels."
+      },
+      "state": {
+        "displayName": "State",
+        "purpose": "State names in the zoomable SVG map."
+      },
+      "compass": {
+        "displayName": "Compass",
+        "purpose": "North indicator on the map."
+      },
+      "feedback": {
+        "displayName": "Feedback",
+        "purpose": "Answer verdicts."
+      },
+      "score": {
+        "displayName": "Score",
+        "purpose": "Score numerator."
+      },
+      "score-total": {
+        "displayName": "Score-total",
+        "purpose": "Total questions in the score."
+      },
+      "brand-stacked": {
+        "displayName": "Brand-stacked",
+        "purpose": "Mapsy wordmark at 860px and below."
+      },
+      "brand-small": {
+        "displayName": "Brand-small",
+        "purpose": "Mapsy wordmark at 424px and below, when visible."
       }
+    },
+    "dark": {
+      "ink": "#fafafa",
+      "paper": "#151515",
+      "muted": "#afafaf",
+      "subtle": "#232323",
+      "rule": "#303030",
+      "edge": "#404040",
+      "field": "#858585",
+      "hover": "#dedede",
+      "canvas": "#0c0c0c",
+      "dot": "#2a2a2a",
+      "land": "#212121",
+      "coast": "#303030",
+      "border": "#898989",
+      "marked": "#bababa",
+      "compass": "#858585",
+      "mist": "rgb(0 0 0 / 65%)"
     },
     "shadows": [
       {
-        "name": "hairline",
-        "value": "inset 0 1.5px 1px var(--shine),inset 0 -1px 1px var(--rim),inset 0 0 0 1px var(--rim)",
-        "purpose": "Glass edges"
+        "name": "depth",
+        "value": "0 2px 4px rgb(0 0 0 / 5%)",
+        "purpose": "Controls and selected segments."
       },
       {
-        "name": "depth",
-        "value": "0 4px 14px rgb(27 55 86 / 9%),0 1px 3px rgb(32 69 100 / 7%)",
-        "purpose": "Controls"
+        "name": "depth-dark",
+        "value": "0 2px 4px rgb(0 0 0 / 15%)",
+        "purpose": "Controls and selected segments in dark mode."
       },
       {
         "name": "float",
-        "value": "0 16px 54px rgb(0 0 0 / 11%),0 3px 10px rgb(0 0 0 / 6%)",
-        "purpose": "Panels"
+        "value": "0 12px 36px rgb(0 0 0 / 15%)",
+        "purpose": "Dialogs, place details and About."
+      },
+      {
+        "name": "float-dark",
+        "value": "0 12px 36px rgb(0 0 0 / 40%)",
+        "purpose": "Dialogs, place details and About in dark mode."
       }
     ],
     "motion": [
       {
         "name": "ease",
-        "value": "cubic-bezier(.2,.8,.25,1)",
-        "purpose": "Button presses, switches and dialog entry."
+        "value": "cubic-bezier(.16,1,.3,1)",
+        "purpose": "Task transitions, switch and pin movement."
+      },
+      {
+        "name": "control",
+        "value": "150ms",
+        "purpose": "Fill, text and border changes."
+      },
+      {
+        "name": "preview",
+        "value": "180ms",
+        "purpose": "Chapter points fade in."
+      },
+      {
+        "name": "chapter",
+        "value": "310ms",
+        "purpose": "Desktop chapter title moves to the practice heading."
+      },
+      {
+        "name": "task",
+        "value": "280ms",
+        "purpose": "Fade and move the task by 16px horizontally or 8px vertically on small screens."
+      },
+      {
+        "name": "stagger",
+        "value": "24ms",
+        "purpose": "Delay successive elements up to 72ms."
+      },
+      {
+        "name": "pin",
+        "value": "220ms",
+        "purpose": "Lift the place pin 3px on hover."
+      },
+      {
+        "name": "lobby",
+        "value": "200ms",
+        "purpose": "Show the 1v1 drawer."
       }
     ],
     "breakpoints": [
       {
         "name": "compact",
-        "value": "1040px"
+        "value": "1080px"
       },
       {
         "name": "stack",
         "value": "860px"
       },
       {
+        "name": "labels",
+        "value": "570px"
+      },
+      {
         "name": "phone",
         "value": "540px"
       },
       {
+        "name": "small",
+        "value": "424px"
+      },
+      {
         "name": "narrow",
-        "value": "370px"
+        "value": "365px"
       }
     ],
-    "dark": {
-      "accent-text": "#acd2ff",
-      "label": "#f4f8ff",
-      "label-2": "#c0d1e3",
-      "bg-grouped": "#142339",
-      "bg-cell": "#243953",
-      "success": "#8aeec1",
-      "error": "#ffb3aa"
-    },
-    "backdropFilter": "blur(22px) saturate(145%)"
+    "focus": {
+      "outline": "2px solid var(--ink)",
+      "offset": "3px"
+    }
   },
   "components": [
     {
       "name": "Primary button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Start practising.",
-      "html": "<button class=\"ds-btn\" type=\"button\">Start practising</button>",
-      "css": ".ds-btn{box-sizing:border-box;font-family:-apple-system, BlinkMacSystemFont, \"Helvetica Neue\", \"Segoe UI\", system-ui, sans-serif;color:var(--label,#15263c);letter-spacing:-.012em;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;  min-height:44px;padding:9px 18px;font-size:.9375rem;line-height:1.3;font-weight:570;  border:0;border-radius:100px;background:var(--face,rgb(255 255 255 / 54%));box-shadow:var(--hairline,inset 0 1.5px 1px var(--shine,rgb(255 255 255 / 88%)),inset 0 -1px 1px var(--rim,rgb(255 255 255 / 57%)),inset 0 0 0 1px var(--rim,rgb(255 255 255 / 57%))),var(--depth,0 4px 14px rgb(27 55 86 / 9%),0 1px 3px rgb(32 69 100 / 7%));transition:transform .18s var(--ease,cubic-bezier(.2,.8,.25,1)),background-color .18s,color .18s,box-shadow .18s;color:white;font-size:1rem;font-weight:590;min-height:50px;  background:linear-gradient(177deg,#ffffff1f,transparent 58%,#07357633),var(--accent-fill,#205ebf);  box-shadow:inset 0 1px 1px #fff9,inset 0 0 0 1px #0946922b,inset 0 -2px 5px #082f7c29,0 4px 9px #13448425;}.ds-btn:hover:not(:disabled){background-color:#174fa7}.ds-btn:disabled{background:var(--fill-2,rgba(39, 77, 111, .075));box-shadow:none;color:var(--label-2,#374a61);opacity:1;}.ds-btn:focus-visible{outline:3px solid var(--accent-text,#154e99);outline-offset:3px;}.ds-btn:active:not(:disabled){transform:scale(.96)}@media(prefers-reduced-motion:reduce){.ds-btn:active:not(:disabled){transform:none}}"
+      "description": "Start practice or check the answer.",
+      "html": "<button class=\"ds-btn\" type=\"button\">Start practising <svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"M20 12H4m7-7-7 7 7 7\"/></svg></button>",
+      "css": ".ds-btn{box-sizing:border-box;font-family:Geist,\"Helvetica Neue\",system-ui,sans-serif;letter-spacing:-.012rem;color:var(--ink,#151515);cursor:pointer;touch-action:manipulation;overflow-wrap:anywhere;display:inline-flex;align-items:center;justify-content:center;gap:8px; min-height:44px;padding:9px 16px;font-size:.875rem;line-height:1.35;font-weight:530; border:1px solid var(--edge,#d6d6d6);border-radius:var(--radius,8px);background:var(--paper,#fff);transition:background-color .15s,color .15s,border-color .15s;color:var(--paper,#fff);background:var(--ink,#151515);border-color:transparent;font-size:.9375rem;min-height:46px;}.ds-btn:disabled{opacity:.52;cursor:default;background:var(--subtle,#f4f4f4);color:var(--muted,#616161);opacity:1;}.ds-btn:is(:hover,:active):not(:disabled){background:var(--hover,#333);}.ds-btn:focus-visible{outline:2px solid var(--ink,#151515);outline-offset:3px;}.ds-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;}@media(prefers-reduced-motion:reduce){.ds-btn{transition:none}}.ds-btn svg{transform:rotate(180deg)}"
     },
     {
       "name": "Secondary button",
       "kind": "button",
       "refersTo": "button-secondary",
-      "description": "Cancel.",
-      "html": "<button class=\"ds-btn\" type=\"button\">Cancel</button>",
-      "css": ".ds-btn{box-sizing:border-box;font-family:-apple-system, BlinkMacSystemFont, \"Helvetica Neue\", \"Segoe UI\", system-ui, sans-serif;color:var(--label,#15263c);letter-spacing:-.012em;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;  min-height:44px;padding:9px 18px;font-size:.9375rem;line-height:1.3;font-weight:570;  border:0;border-radius:100px;background:var(--face,rgb(255 255 255 / 54%));box-shadow:var(--hairline,inset 0 1.5px 1px var(--shine,rgb(255 255 255 / 88%)),inset 0 -1px 1px var(--rim,rgb(255 255 255 / 57%)),inset 0 0 0 1px var(--rim,rgb(255 255 255 / 57%))),var(--depth,0 4px 14px rgb(27 55 86 / 9%),0 1px 3px rgb(32 69 100 / 7%));transition:transform .18s var(--ease,cubic-bezier(.2,.8,.25,1)),background-color .18s,color .18s,box-shadow .18s;}.ds-btn:hover:not(:disabled){background-color:var(--face,rgb(255 255 255 / 54%))}.ds-btn:disabled{opacity:.55;cursor:default;}.ds-btn:focus-visible{outline:3px solid var(--accent-text,#154e99);outline-offset:3px;}.ds-btn:active:not(:disabled){transform:scale(.96)}@media(prefers-reduced-motion:reduce){.ds-btn:active:not(:disabled){transform:none}}"
+      "description": "Choose an alternative action.",
+      "html": "<button class=\"ds-btn\" type=\"button\">Continue as guest</button>",
+      "css": ".ds-btn{box-sizing:border-box;font-family:Geist,\"Helvetica Neue\",system-ui,sans-serif;letter-spacing:-.012rem;color:var(--ink,#151515);cursor:pointer;touch-action:manipulation;overflow-wrap:anywhere;display:inline-flex;align-items:center;justify-content:center;gap:8px; min-height:44px;padding:9px 16px;font-size:.875rem;line-height:1.35;font-weight:530; border:1px solid var(--edge,#d6d6d6);border-radius:var(--radius,8px);background:var(--paper,#fff);transition:background-color .15s,color .15s,border-color .15s;}.ds-btn:disabled{opacity:.52;cursor:default;}.ds-btn:is(:hover,:active):not(:disabled){background-color:var(--subtle,#f4f4f4);}.ds-btn:focus-visible{outline:2px solid var(--ink,#151515);outline-offset:3px;}@media(prefers-reduced-motion:reduce){.ds-btn{transition:none}}"
     },
     {
       "name": "Quiet button",
       "kind": "button",
       "refersTo": "button-quiet",
-      "description": "I’ll do it later.",
-      "html": "<button class=\"ds-btn\" type=\"button\">I’ll do it later</button>",
-      "css": ".ds-btn{box-sizing:border-box;font-family:-apple-system, BlinkMacSystemFont, \"Helvetica Neue\", \"Segoe UI\", system-ui, sans-serif;color:var(--label,#15263c);letter-spacing:-.012em;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;  min-height:44px;padding:9px 18px;font-size:.9375rem;line-height:1.3;font-weight:570;  border:0;border-radius:100px;background:var(--face,rgb(255 255 255 / 54%));box-shadow:var(--hairline,inset 0 1.5px 1px var(--shine,rgb(255 255 255 / 88%)),inset 0 -1px 1px var(--rim,rgb(255 255 255 / 57%)),inset 0 0 0 1px var(--rim,rgb(255 255 255 / 57%))),var(--depth,0 4px 14px rgb(27 55 86 / 9%),0 1px 3px rgb(32 69 100 / 7%));transition:transform .18s var(--ease,cubic-bezier(.2,.8,.25,1)),background-color .18s,color .18s,box-shadow .18s;background:transparent;box-shadow:none;color:var(--accent-text,#154e99);}.ds-btn:hover:not(:disabled){background-color:var(--face,rgb(255 255 255 / 54%))}.ds-btn:disabled{opacity:.55;cursor:default;}.ds-btn:focus-visible{outline:3px solid var(--accent-text,#154e99);outline-offset:3px;}.ds-btn:active:not(:disabled){transform:scale(.96)}@media(prefers-reduced-motion:reduce){.ds-btn:active:not(:disabled){transform:none}}"
+      "description": "Show the answer during practice.",
+      "html": "<button class=\"ds-btn\" type=\"button\">Show answer</button>",
+      "css": ".ds-btn{box-sizing:border-box;font-family:Geist,\"Helvetica Neue\",system-ui,sans-serif;letter-spacing:-.012rem;color:var(--ink,#151515);cursor:pointer;touch-action:manipulation;overflow-wrap:anywhere;display:inline-flex;align-items:center;justify-content:center;gap:8px; min-height:44px;padding:9px 16px;font-size:.875rem;line-height:1.35;font-weight:530; border:1px solid var(--edge,#d6d6d6);border-radius:var(--radius,8px);background:var(--paper,#fff);transition:background-color .15s,color .15s,border-color .15s;border:0;background:transparent;}.ds-btn:disabled{opacity:.52;cursor:default;}.ds-btn:is(:hover,:active):not(:disabled){background-color:var(--subtle,#f4f4f4);}.ds-btn:focus-visible{outline:2px solid var(--ink,#151515);outline-offset:3px;}@media(prefers-reduced-motion:reduce){.ds-btn{transition:none}}"
     },
     {
       "name": "Nickname",
       "kind": "input",
       "refersTo": "input",
-      "description": "Optional player name.",
-      "html": "<input class=\"ds-input\" aria-label=\"Nickname\" placeholder=\"Nickname\" maxlength=\"20\">",
-      "css": ".ds-input{box-sizing:border-box;color:var(--label,#15263c);font:1rem/1.44 -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", \"Segoe UI\", system-ui, sans-serif;width:100%;padding:12px 15px;min-height:48px;font-size:1rem;background:var(--bg-cell,#f8fbff);  border-radius:16px;border:1px solid var(--rule,rgb(53 83 108 / 16%));box-shadow:inset 0 1px 3px #1434590e;  caret-color:var(--accent-text,#154e99);}.ds-input::placeholder{color:var(--placeholder,#526479)}.ds-input:is(:hover,:active){cursor:text}.ds-input:focus-visible{outline:2px solid var(--accent-fill,#205ebf);outline-offset:1px}.ds-input[aria-invalid]{border-color:var(--error,#962d27)}"
+      "description": "Choose a name for the leaderboard.",
+      "html": "<input class=\"ds-input\" aria-label=\"Nickname\" placeholder=\"Enter a nickname\" maxlength=\"20\" autocomplete=\"off\" required>",
+      "css": ".ds-input{box-sizing:border-box;color:var(--ink,#151515);font:400 1rem/1.5 Geist,\"Helvetica Neue\",system-ui,sans-serif;letter-spacing:-.012em;width:100%;padding:11px 14px;min-height:46px;font-size:1rem;background:var(--paper,#fff); border-radius:var(--radius,8px);border:1px solid var(--field,#858585);caret-color:var(--ink,#151515);min-width:0;}.ds-input::placeholder{color:var(--muted,#616161);opacity:1;}.ds-input:is(:hover,:active){cursor:text}.ds-input:focus-visible{outline:2px solid var(--ink,#151515);outline-offset:3px;}.ds-input[aria-invalid]{box-shadow:inset 0 0 0 1px var(--ink,#151515);}"
     },
     {
-      "name": "Subject switch",
+      "name": "Subjects",
       "kind": "nav",
+      "refersTo": "subject",
+      "description": "Switch between Geography and History.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Subject\"><button class=\"ds-btn\" type=\"button\" aria-pressed=\"true\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"9.5\"/><ellipse cx=\"12\" cy=\"12\" rx=\"4.3\" ry=\"9.5\"/><path d=\"M2.5 12h19M4.5 6.3q7.5 3 15 0M4.5 17.7q7.5-3 15 0\"/></svg>Geography</button><button class=\"ds-btn\" type=\"button\" aria-pressed=\"false\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"M2 8h20L12 2.5zM5 11v6m4.7-6v6m4.6-6v6m4.7-6v6M3.5 19h17M2 22h20\"/></svg>History</button></nav>",
+      "css": ".ds-btn{box-sizing:border-box;font-family:Geist,\"Helvetica Neue\",system-ui,sans-serif;letter-spacing:-.012rem;color:var(--ink,#151515);cursor:pointer;touch-action:manipulation;overflow-wrap:anywhere;display:inline-flex;align-items:center;justify-content:center;gap:8px; min-height:44px;padding:9px 16px;font-size:.875rem;line-height:1.35;font-weight:530; border:1px solid var(--edge,#d6d6d6);border-radius:var(--radius,8px);background:var(--paper,#fff);transition:background-color .15s,color .15s,border-color .15s;border:0;background:transparent;padding-inline:2px;border-radius:0;position:relative;color:var(--muted,#616161);font-weight:500;}.ds-btn:disabled{opacity:.52;cursor:default;}.ds-btn:is(:hover,:active):not(:disabled){color:var(--ink,#151515);}.ds-btn:focus-visible{outline:2px solid var(--ink,#151515);outline-offset:3px;}.ds-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;}@media(prefers-reduced-motion:reduce){.ds-btn{transition:none}}.ds-nav{display:flex;min-width:0;flex-wrap:wrap;align-self:stretch;gap:22px;border-bottom:1px solid var(--rule,#e5e5e5)}.ds-btn[aria-pressed=true]{color:var(--ink,#151515);font-weight:580;}.ds-btn[aria-pressed=true]::after{content:\"\";position:absolute;bottom:-1px;inset-inline:0;height:2px;background:currentColor;}"
+    },
+    {
+      "name": "Timer selection",
+      "kind": "custom",
       "refersTo": "segments",
-      "description": "Choose a subject.",
-      "html": "<nav class=\"ds-nav\" aria-label=\"Subject\"><button class=\"ds-btn\" aria-pressed=\"true\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"9.5\"/><ellipse cx=\"12\" cy=\"12\" rx=\"4.3\" ry=\"9.5\"/><path d=\"M2.5 12h19M4.5 6.3q7.5 3 15 0M4.5 17.7q7.5-3 15 0\"/></svg>Geography</button><button class=\"ds-btn\" aria-pressed=\"false\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"M2 8h20L12 2.5zM5 11v6m4.7-6v6m4.6-6v6m4.7-6v6M3.5 19h17M2 22h20\"/></svg>History</button></nav>",
-      "css": ".ds-nav{background:linear-gradient(146deg,var(--rim,rgb(255 255 255 / 57%)),transparent 59%),var(--glass,rgb(240 247 255 / 49%));  -webkit-backdrop-filter:var(--blur,blur(22px) saturate(145%));backdrop-filter:var(--blur,blur(22px) saturate(145%));  box-shadow:var(--hairline,inset 0 1.5px 1px var(--shine,rgb(255 255 255 / 88%)),inset 0 -1px 1px var(--rim,rgb(255 255 255 / 57%)),inset 0 0 0 1px var(--rim,rgb(255 255 255 / 57%))),var(--depth,0 4px 14px rgb(27 55 86 / 9%),0 1px 3px rgb(32 69 100 / 7%));padding:4px;display:flex;border-radius:36px;  align-items:stretch;justify-content:center;gap:2px;}.ds-btn{box-sizing:border-box;font-family:-apple-system, BlinkMacSystemFont, \"Helvetica Neue\", \"Segoe UI\", system-ui, sans-serif;color:var(--label,#15263c);letter-spacing:-.012em;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;  min-height:44px;padding:9px 18px;font-size:.9375rem;line-height:1.3;font-weight:570;  border:0;border-radius:100px;background:var(--face,rgb(255 255 255 / 54%));box-shadow:var(--hairline,inset 0 1.5px 1px var(--shine,rgb(255 255 255 / 88%)),inset 0 -1px 1px var(--rim,rgb(255 255 255 / 57%)),inset 0 0 0 1px var(--rim,rgb(255 255 255 / 57%))),var(--depth,0 4px 14px rgb(27 55 86 / 9%),0 1px 3px rgb(32 69 100 / 7%));transition:transform .18s var(--ease,cubic-bezier(.2,.8,.25,1)),background-color .18s,color .18s,box-shadow .18s;background:transparent;box-shadow:none;flex:1;border-radius:inherit;padding:9px 20px}.ds-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;width:19px;height:19px}.ds-btn[aria-pressed=true]{background:var(--pressed,rgb(255 255 255 / 86%));box-shadow:var(--hairline,inset 0 1.5px 1px var(--shine,rgb(255 255 255 / 88%)),inset 0 -1px 1px var(--rim,rgb(255 255 255 / 57%)),inset 0 0 0 1px var(--rim,rgb(255 255 255 / 57%))),var(--depth,0 4px 14px rgb(27 55 86 / 9%),0 1px 3px rgb(32 69 100 / 7%))}.ds-btn:hover{background-color:var(--face,rgb(255 255 255 / 54%))}.ds-btn:focus-visible{outline:3px solid var(--accent-text,#154e99);outline-offset:3px;}.ds-btn:active:not(:disabled){transform:scale(.96)}@media(prefers-reduced-motion:reduce){.ds-btn:active:not(:disabled){transform:none}}"
+      "description": "Choose the number of seconds per question.",
+      "html": "<div class=\"ds-options\" role=\"group\" aria-label=\"Seconds per question\"><button class=\"ds-btn\" type=\"button\" aria-pressed=\"false\">15s</button><button class=\"ds-btn\" type=\"button\" aria-pressed=\"true\">25s</button><button class=\"ds-btn\" type=\"button\" aria-pressed=\"false\">45s</button></div>",
+      "css": ".ds-btn{box-sizing:border-box;font-family:Geist,\"Helvetica Neue\",system-ui,sans-serif;letter-spacing:-.012rem;color:var(--ink,#151515);cursor:pointer;touch-action:manipulation;overflow-wrap:anywhere;display:inline-flex;align-items:center;justify-content:center;gap:8px; min-height:44px;padding:9px 16px;font-size:.875rem;line-height:1.35;font-weight:530; border:1px solid var(--edge,#d6d6d6);border-radius:var(--radius,8px);background:var(--paper,#fff);transition:background-color .15s,color .15s,border-color .15s;border:0;background:transparent;flex:1 1 0;min-width:0;position:relative;display:flex;align-items:center;justify-content:center;gap:8px; border-radius:var(--radius,8px);padding:8px 12px;font-size:.875rem;font-weight:530;min-height:44px; color:var(--muted,#616161);padding:6px 13px;min-width:44px;font-variant-numeric:tabular-nums;}.ds-btn:disabled{opacity:.52;cursor:default;}.ds-btn:is(:hover,:active):not(:disabled){color:var(--muted,#616161);}.ds-btn:focus-visible{outline:2px solid var(--ink,#151515);outline-offset:3px;}@media(prefers-reduced-motion:reduce){.ds-btn{transition:none}}.ds-options{display:flex;border-radius:10px;align-items:stretch;justify-content:center;gap:2px; padding:3px;background:var(--subtle,#f4f4f4);}.ds-options .ds-btn[aria-pressed=true]{background:var(--paper,#fff);color:var(--ink,#151515);box-shadow:var(--depth,0 2px 4px rgb(0 0 0 / 5%)),inset 0 0 0 1px var(--edge,#d6d6d6);}@media(prefers-contrast:more){.ds-btn[aria-pressed=true]{outline:2px solid var(--ink,#151515);outline-offset:-2px}}"
+    },
+    {
+      "name": "Chapter row",
+      "kind": "custom",
+      "refersTo": "chapter",
+      "description": "Show the chapter coverage on hover or keyboard focus.",
+      "html": "<div class=\"ds-row\"><button class=\"ds-btn\" type=\"button\"><span class=\"ds-thumb\"><svg aria-hidden=\"true\" viewBox=\"0 0 48 44\"><path d=\"M5 12h38M8 12V8h32v4M9 12 6 29m33-17 3 17M16 12l-2 15m18-15 2 15M24 12v17M6 20h8m20 0h8M18 17h12M18 21h12\"/> <path d=\"M3 30q3-3 7 0t7 0 7 0 7 0 7 0 7 0M3 35q3-3 7 0t7 0 7 0 7 0 7 0 7 0\"/></svg></span><span class=\"ds-copy\"><strong>Water Resources</strong><small>Chapter 3 · 8 questions</small></span><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"m9 5 7 7-7 7\"/></svg></button></div>",
+      "css": ".ds-btn{box-sizing:border-box;font-family:Geist,\"Helvetica Neue\",system-ui,sans-serif;letter-spacing:-.012rem;color:var(--ink,#151515);cursor:pointer;touch-action:manipulation;overflow-wrap:anywhere;display:inline-flex;align-items:center;justify-content:center;gap:8px; min-height:44px;padding:9px 16px;font-size:.875rem;line-height:1.35;font-weight:530; border:1px solid var(--edge,#d6d6d6);border-radius:var(--radius,8px);background:var(--paper,#fff);transition:background-color .15s,color .15s,border-color .15s;border:0;background:transparent;flex:1;min-width:0;padding:14px 0;gap:15px;justify-content:flex-start;text-align:left;}.ds-btn:disabled{opacity:.52;cursor:default;}.ds-btn:is(:hover,:active):not(:disabled){background:transparent;}.ds-btn:focus-visible{outline:2px solid var(--ink,#151515);outline-offset:3px;}.ds-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;}@media(prefers-reduced-motion:reduce){.ds-btn{transition:none}}.ds-row{display:flex;align-items:center;position:relative;gap:2px;border-bottom:1px solid var(--rule,#e5e5e5);}.ds-row:has(:hover,:focus-visible,:active){background:var(--subtle,#f4f4f4)}.ds-thumb{width:48px;height:44px;display:grid;place-items:center;flex:none;}.ds-thumb svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;}.ds-copy{display:grid;gap:4px;min-width:0;overflow-wrap:anywhere;}.ds-copy strong{font-weight:570;font-size:1rem;line-height:1.3;letter-spacing:-.018em;}.ds-copy small{color:var(--muted,#616161);font-size:.8125rem;line-height:1.45;font-weight:420;}.ds-btn>svg{color:var(--muted,#616161);margin-left:auto;width:16px;}.ds-btn:is(:hover,:focus-visible,:active)>svg{color:var(--ink,#151515)}"
     },
     {
       "name": "Place pin",
       "kind": "custom",
       "refersTo": "place",
-      "description": "Reveal a location.",
-      "html": "<button class=\"ds-btn\" aria-label=\"Delhi\" aria-pressed=\"false\"><svg viewBox=\"0 0 38 48\" aria-hidden=\"true\"><defs><linearGradient id=\"pinGlass\" x2=\".4\" y2=\"1\"><stop stop-color=\"#80c9ff\"/><stop offset=\".38\" stop-color=\"#458ef4\"/><stop offset=\"1\" stop-color=\"#1556c5\"/></linearGradient></defs><path d=\"M19 46C17 42 2 27 2 18a17 17 0 0 1 34 0c0 9-15 24-17 28Z\" fill=\"url(#pinGlass)\" stroke=\"#e6f4ff\" stroke-width=\"1.5\"/>\n            <circle cx=\"19\" cy=\"18\" r=\"6\" fill=\"white\"/></svg><span>Delhi</span></button>",
-      "css": ".ds-btn{box-sizing:border-box;font-family:-apple-system, BlinkMacSystemFont, \"Helvetica Neue\", \"Segoe UI\", system-ui, sans-serif;color:var(--label,#15263c);letter-spacing:-.012em;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;  min-height:44px;padding:9px 18px;font-size:.9375rem;line-height:1.3;font-weight:570;  border:0;border-radius:100px;background:var(--face,rgb(255 255 255 / 54%));box-shadow:var(--hairline,inset 0 1.5px 1px var(--shine,rgb(255 255 255 / 88%)),inset 0 -1px 1px var(--rim,rgb(255 255 255 / 57%)),inset 0 0 0 1px var(--rim,rgb(255 255 255 / 57%))),var(--depth,0 4px 14px rgb(27 55 86 / 9%),0 1px 3px rgb(32 69 100 / 7%));transition:transform .18s var(--ease,cubic-bezier(.2,.8,.25,1)),background-color .18s,color .18s,box-shadow .18s;position:relative;display:grid;place-items:center;width:44px;min-height:48px;padding:0;background:transparent;box-shadow:none;margin-top:42px}.ds-btn svg{width:36px;filter:drop-shadow(0 4px 4px #0d458d44);transition:transform .2s var(--ease,cubic-bezier(.2,.8,.25,1));}.ds-btn:hover svg{transform:translateY(-4px)}.ds-btn span{display:none;position:absolute;bottom:100%;background:var(--bg-cell,#f8fbff);box-shadow:var(--depth,0 4px 14px rgb(27 55 86 / 9%),0 1px 3px rgb(32 69 100 / 7%));padding:8px 14px;border-radius:16px}.ds-btn:is(:hover,:focus-visible,[aria-pressed=true]) span{display:block}.ds-btn:focus-visible{outline:3px solid var(--accent-text,#154e99);outline-offset:3px;}.ds-btn:active:not(:disabled){transform:scale(.96)}@media(prefers-reduced-motion:reduce){.ds-btn:active:not(:disabled){transform:none}}"
+      "description": "Reveal the name and type of a place.",
+      "html": "<button class=\"ds-btn\" type=\"button\" aria-label=\"Delhi, International airport\" aria-pressed=\"false\"><svg viewBox=\"0 0 38 48\" aria-hidden=\"true\"> <path d=\"M19 46C17 42 2 27 2 18a17 17 0 0 1 34 0c0 9-15 24-17 28Z\" fill=\"var(--ink,#151515)\" stroke=\"var(--paper,#fff)\" stroke-width=\"1.8\"/> <circle cx=\"19\" cy=\"18\" r=\"6\" fill=\"var(--paper,#fff)\"/> </svg><span>Delhi<small>International airport</small></span></button>",
+      "css": ".ds-btn{box-sizing:border-box;font-family:Geist,\"Helvetica Neue\",system-ui,sans-serif;letter-spacing:-.012rem;color:var(--ink,#151515);cursor:pointer;touch-action:manipulation;overflow-wrap:anywhere;display:inline-flex;align-items:center;justify-content:center;gap:8px; min-height:44px;padding:9px 16px;font-size:.875rem;line-height:1.35;font-weight:530; border:1px solid var(--edge,#d6d6d6);border-radius:var(--radius,8px);background:var(--paper,#fff);transition:background-color .15s,color .15s,border-color .15s;border:0;background:transparent;position:absolute;width:44px;height:44px;padding:0;margin-left:-22px;margin-top:-39px; pointer-events:auto;display:grid;place-items:center;border-radius:50%;position:relative;margin:0 auto 64px;}.ds-btn:disabled{opacity:.52;cursor:default;}.ds-btn:is(:hover,:active):not(:disabled){background:transparent;}.ds-btn:focus-visible{outline:2px solid var(--ink,#151515);outline-offset:3px;}@media(prefers-reduced-motion:reduce){.ds-btn{transition:none}}.ds-btn svg{width:31px;filter:drop-shadow(0 2px 2px var(--mist,rgb(0 0 0 / 38%)));transition:transform .22s var(--ease,cubic-bezier(.16,1,.3,1));}.ds-btn span{position:absolute;top:100%;width:max-content;max-width:min(176px,60vw);font-size:.875rem;font-weight:600; text-shadow:0 1px 2px var(--paper,#fff),0 -1px 2px var(--paper,#fff),1px 0 2px var(--paper,#fff),-1px 0 2px var(--paper,#fff);}.ds-btn small{color:var(--muted,#616161);font-size:.8125rem;line-height:1.45;display:none;font-weight:430;}.ds-btn:is([aria-pressed=true],:focus-visible,:hover,:active) span{border-radius:var(--radius,8px);padding:7px 12px;background:var(--paper,#fff);box-shadow:var(--float,0 12px 36px rgb(0 0 0 / 15%));text-shadow:none;}.ds-btn:is([aria-pressed=true],:focus-visible,:hover,:active) small{display:block}.ds-btn:hover svg{transform:translateY(-3px)}@media(prefers-reduced-motion:reduce){.ds-btn svg,.ds-btn:hover svg{transform:none;transition:none}}"
+    },
+    {
+      "name": "Map zoom",
+      "kind": "custom",
+      "refersTo": "zoom",
+      "description": "Change the scale or reset the map.",
+      "html": "<div class=\"ds-zoom\" role=\"group\" aria-label=\"Map zoom\"><button class=\"ds-btn\" type=\"button\" aria-label=\"Zoom out\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"M5 12h14\"/></svg></button><output aria-label=\"Map scale\">100%</output><button class=\"ds-btn\" type=\"button\" aria-label=\"Zoom in\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"M5 12h14M12 5v14\"/></svg></button><button class=\"ds-btn\" type=\"button\" aria-label=\"Reset map\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5\"/></svg></button></div>",
+      "css": ".ds-btn{box-sizing:border-box;font-family:Geist,\"Helvetica Neue\",system-ui,sans-serif;letter-spacing:-.012rem;color:var(--ink,#151515);cursor:pointer;touch-action:manipulation;overflow-wrap:anywhere;display:inline-flex;align-items:center;justify-content:center;gap:8px; min-height:44px;padding:9px 16px;font-size:.875rem;line-height:1.35;font-weight:530; border:1px solid var(--edge,#d6d6d6);border-radius:var(--radius,8px);background:var(--paper,#fff);transition:background-color .15s,color .15s,border-color .15s;border:0;background:transparent;width:44px;padding:0;}.ds-btn:disabled{opacity:.52;cursor:default;}.ds-btn:is(:hover,:active):not(:disabled){background-color:var(--subtle,#f4f4f4);}.ds-btn:focus-visible{outline:2px solid var(--ink,#151515);outline-offset:3px;}.ds-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;}@media(prefers-reduced-motion:reduce){.ds-btn{transition:none}}.ds-zoom{display:inline-flex;align-items:center;color:var(--ink,#151515);font:400 1rem/1.5 Geist,\"Helvetica Neue\",system-ui,sans-serif;letter-spacing:-.012em;pointer-events:auto;border:1px solid var(--edge,#d6d6d6);background:var(--paper,#fff);box-shadow:var(--depth,0 2px 4px rgb(0 0 0 / 5%));border-radius:var(--radius,8px);}.ds-zoom output{font-size:.8125rem;font-weight:520;min-width:44px;text-align:center;font-variant-numeric:tabular-nums;}.ds-zoom .ds-btn:last-child{margin-left:2px;position:relative;}.ds-zoom .ds-btn:last-child::before{content:\"\";position:absolute;left:-2px;width:1px;height:18px;background:var(--edge,#d6d6d6);}"
+    },
+    {
+      "name": "Dialog",
+      "kind": "card",
+      "refersTo": "dialog",
+      "description": "Pause a session and offer a way back.",
+      "html": "<section class=\"ds-dialog\" role=\"dialog\" aria-label=\"Practice paused\"><h2>Practice paused</h2><p>Your place is saved.</p><div class=\"ds-actions\"><button class=\"ds-btn\" type=\"button\">Resume</button><button class=\"ds-btn\" type=\"button\">Chapter menu</button></div></section>",
+      "css": ".ds-btn{box-sizing:border-box;font-family:Geist,\"Helvetica Neue\",system-ui,sans-serif;letter-spacing:-.012rem;color:var(--ink,#151515);cursor:pointer;touch-action:manipulation;overflow-wrap:anywhere;display:inline-flex;align-items:center;justify-content:center;gap:8px; min-height:44px;padding:9px 16px;font-size:.875rem;line-height:1.35;font-weight:530; border:1px solid var(--edge,#d6d6d6);border-radius:var(--radius,8px);background:var(--paper,#fff);transition:background-color .15s,color .15s,border-color .15s;}.ds-btn:disabled{opacity:.52;cursor:default;}.ds-btn:is(:hover,:active):not(:disabled){background-color:var(--subtle,#f4f4f4);}.ds-btn:focus-visible{outline:2px solid var(--ink,#151515);outline-offset:3px;}@media(prefers-reduced-motion:reduce){.ds-btn{transition:none}}.ds-dialog{box-sizing:border-box;font:400 1rem/1.5 Geist,\"Helvetica Neue\",system-ui,sans-serif;letter-spacing:-.012em;background:var(--paper,#fff);color:var(--ink,#151515);border:0;border-radius:16px; max-height:calc(100dvh - 32px);width:min(440px,100% - 28px);padding:28px;box-shadow:var(--float,0 12px 36px rgb(0 0 0 / 15%));}.ds-dialog h2{margin:0;line-height:1.16;font-size:1.5rem;letter-spacing:-.032em;font-weight:600;}.ds-dialog p{color:var(--muted,#616161);margin:10px 0 20px;font-size:.9375rem;}.ds-actions{display:flex;gap:10px;flex-wrap:wrap}.ds-actions button{flex:1 1 auto}.ds-btn:first-child{color:var(--paper,#fff);background:var(--ink,#151515);border-color:transparent;font-size:.9375rem;min-height:46px;min-height:44px}.ds-btn:first-child:is(:hover,:active):not(:disabled){background:var(--hover,#333)}"
     }
   ],
   "narrative": {
-    "northStar": "The glass atlas",
-    "overview": "Misty ridges sit behind a translucent map of India. Blue pins and fine state boundaries keep the geography legible as the landscape shifts from daylight to night.\n\nThe chapter list shares one sheet. Each row pairs a landscape thumbnail with the chapter name and progress. A stronger frost behind questions and dialogs gives longer text a steadier background.",
+    "northStar": "The monochrome atlas",
+    "overview": "A folded map marks the header. A fine dot grid surrounds India, and a plain sheet beside it holds the current task. Thin rules separate chapters so the eye can follow a place from the list to the map.\n\nAs students explore a chapter, the map shows the places they will practise. When they start, the chapter name moves into the question panel. The map stays in view.",
     "keyCharacteristics": [
-      "One continuous landscape behind the map and controls.",
-      "Inset highlights on curved edges.",
-      "Deep blue for the main action."
+      "One map shared by chapter previews and questions.",
+      "Black and white controls with a matching map in each theme.",
+      "Line drawings for chapters and distinct shapes for answers."
     ],
-    "rules": [],
+    "rules": [
+      {
+        "name": "The Answer Rule",
+        "body": "Pair a written verdict with a filled check, an outlined cross or an information icon. For a missed point, draw a dashed line from the student's pin to the target ring.",
+        "section": "colors"
+      }
+    ],
     "dos": [
-      "Do keep a 44px minimum button height for touch.",
-      "Do reveal place names on keyboard focus as well as hover."
+      "Do keep touch buttons at least 44px tall.",
+      "Do reveal place details on keyboard focus as well as hover.",
+      "Do retain the subject underline and outline selected segments when more contrast is requested."
     ],
     "donts": [
-      "Don't give individual chapter rows their own shadow.",
-      "Don't rely on translucency to show a selected subject in high contrast."
+      "Don't give individual chapter rows their own shadows.",
+      "Don't rely on colour alone to distinguish correct answers from misses.",
+      "Don't move the map with the incoming question panel."
     ]
   }
 }

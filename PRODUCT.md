@@ -20,4 +20,4 @@ The single file `index.html` includes the question bank, map boundaries, scoring
 
 ## Brand Commitments
 
-Keep the Mapsy name. Use a restrained corporate palette and Apple-inspired Liquid Glass controls on desktop and mobile.
+Keep the Mapsy name. Use a simple black-and-white interface in both themes, with the restrained typography and controls of Supabase and ElevenLabs. Distinguish answers by shape and text.

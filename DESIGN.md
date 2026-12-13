@@ -1,131 +1,266 @@
 ---
 name: Mapsy
-description: A glass atlas for practising Indian geography and history.
+description: A monochrome atlas for practising Indian geography and history.
 colors:
-  accent-fill: '#205ebf'
-  accent-text: '#154e99'
-  label: '#15263c'
-  label-2: '#374a61'
-  bg-grouped: '#e4eef7'
-  bg-cell: '#f8fbff'
-  success: '#095538'
-  error: '#962d27'
+  ink: '#151515'
+  paper: '#fff'
+  muted: '#616161'
+  subtle: '#f4f4f4'
+  rule: '#e5e5e5'
+  edge: '#d6d6d6'
+  field: '#858585'
+  hover: '#333'
+  canvas: '#f8f8f8'
+  dot: '#dadada'
+  land: '#fff'
+  coast: '#ddd'
+  border: '#828282'
+  marked: '#505050'
+  compass: '#a3a3a3'
+  mist: 'rgb(0 0 0 / 38%)'
 typography:
   heading:
-    fontFamily: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", system-ui, sans-serif
-    fontSize: 2.375rem
-    fontWeight: 700
-    lineHeight: 1.14
-    letterSpacing: -0.036em
+    fontFamily: Geist, "Helvetica Neue", system-ui, sans-serif
+    fontSize: 2.25rem
+    fontWeight: 600
+    lineHeight: 1.16
+    letterSpacing: -0.04em
+  prompt:
+    fontFamily: Geist, "Helvetica Neue", system-ui, sans-serif
+    fontSize: 1.875rem
+    fontWeight: 600
+    lineHeight: 1.16
+    letterSpacing: -0.04em
   title:
-    fontFamily: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", system-ui, sans-serif
-    fontSize: 1.65rem
-    fontWeight: 660
-    lineHeight: 1.14
-    letterSpacing: -0.036em
+    fontFamily: Geist, "Helvetica Neue", system-ui, sans-serif
+    fontSize: 1.5rem
+    fontWeight: 600
+    lineHeight: 1.16
+    letterSpacing: -0.032em
   body:
-    fontFamily: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", system-ui, sans-serif
+    fontFamily: Geist, "Helvetica Neue", system-ui, sans-serif
     fontSize: 1rem
     fontWeight: 400
-    lineHeight: 1.44
+    lineHeight: 1.5
     letterSpacing: -0.012em
-  button:
-    fontFamily: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", system-ui, sans-serif
-    fontSize: 0.9375rem
+  chapter:
+    fontFamily: Geist, "Helvetica Neue", system-ui, sans-serif
+    fontSize: 1rem
     fontWeight: 570
     lineHeight: 1.3
+    letterSpacing: -0.018em
+  button:
+    fontFamily: Geist, "Helvetica Neue", system-ui, sans-serif
+    fontSize: 0.875rem
+    fontWeight: 530
+    lineHeight: 1.35
+  detail:
+    fontFamily: Geist, "Helvetica Neue", system-ui, sans-serif
+    fontSize: 0.8125rem
+    fontWeight: 420
+    lineHeight: 1.45
+  primary:
+    fontFamily: Geist, "Helvetica Neue", system-ui, sans-serif
+    fontSize: 0.9375rem
+    fontWeight: 530
+    lineHeight: 1.35
+  state:
+    fontFamily: Geist, "Helvetica Neue", system-ui, sans-serif
+    fontSize: 9px
+    fontWeight: 550
+  compass:
+    fontFamily: Geist, "Helvetica Neue", system-ui, sans-serif
+    fontSize: 0.75rem
+    fontWeight: 650
+  feedback:
+    fontFamily: Geist, "Helvetica Neue", system-ui, sans-serif
+    fontSize: 1.25rem
+    fontWeight: 600
+    lineHeight: 1.16
+    letterSpacing: -0.032em
+  score:
+    fontFamily: Geist, "Helvetica Neue", system-ui, sans-serif
+    fontSize: 3.75rem
+    fontWeight: 600
+    lineHeight: 1.2
+    letterSpacing: -0.04em
+  score-total:
+    fontFamily: Geist, "Helvetica Neue", system-ui, sans-serif
+    fontSize: 2rem
+    fontWeight: 600
+    lineHeight: 1.2
+  brand-stacked:
+    fontFamily: Geist, "Helvetica Neue", system-ui, sans-serif
+    fontSize: 1.3125rem
+    fontWeight: 660
+    lineHeight: 1.16
+    letterSpacing: -0.04em
+  brand-small:
+    fontFamily: Geist, "Helvetica Neue", system-ui, sans-serif
+    fontSize: 1.125rem
+    fontWeight: 660
+    lineHeight: 1.16
+    letterSpacing: -0.04em
 rounded:
-  field: 16px
-  panel: 34px
-  segments: 36px
-  pill: 100px
+  progress: 4px
+  field: 8px
+  segments: 10px
+  popover: 12px
+  dialog: 16px
+  switch: 30px
+  pin: '50%'
 spacing:
+  icon: 8px
   tools: 10px
-  panel: 28px
+  section: 24px
+  panel: 36px
 components:
   button-primary:
-    backgroundColor: '{colors.accent-fill}'
-    textColor: '#ffffff'
-    rounded: '{rounded.pill}'
-    padding: 9px 18px
-  button-secondary:
-    textColor: '{colors.label}'
-    typography: '{typography.button}'
-    rounded: '{rounded.pill}'
-    padding: 9px 18px
-  button-quiet:
-    textColor: '{colors.accent-text}'
-    rounded: '{rounded.pill}'
-    padding: 9px 18px
-  input:
-    backgroundColor: '{colors.bg-cell}'
-    textColor: '{colors.label}'
+    backgroundColor: '{colors.ink}'
+    textColor: '{colors.paper}'
+    typography: '{typography.primary}'
     rounded: '{rounded.field}'
-    padding: 12px 15px
+    padding: 9px 16px
+  button-primary-hover:
+    backgroundColor: '{colors.hover}'
+  button-primary-disabled:
+    backgroundColor: '{colors.subtle}'
+    textColor: '{colors.muted}'
+  button-secondary:
+    backgroundColor: '{colors.paper}'
+    textColor: '{colors.ink}'
+    typography: '{typography.button}'
+    rounded: '{rounded.field}'
+    padding: 9px 16px
+  button-quiet:
+    textColor: '{colors.ink}'
+    typography: '{typography.button}'
+    rounded: '{rounded.field}'
+    padding: 9px 16px
+  input:
+    backgroundColor: '{colors.paper}'
+    textColor: '{colors.ink}'
+    typography: '{typography.body}'
+    rounded: '{rounded.field}'
+    padding: 11px 14px
+  subject:
+    textColor: '{colors.muted}'
+    padding: 9px 2px
+  subject-selected:
+    textColor: '{colors.ink}'
   segments:
+    backgroundColor: '{colors.subtle}'
     rounded: '{rounded.segments}'
-    padding: 4px
+    padding: 3px
+  chapter:
+    textColor: '{colors.ink}'
+    padding: 14px 0
   place:
     width: 44px
+    height: 44px
+    rounded: '{rounded.pin}'
     padding: '0'
+  zoom:
+    backgroundColor: '{colors.paper}'
+    rounded: '{rounded.field}'
+  dialog:
+    backgroundColor: '{colors.paper}'
+    textColor: '{colors.ink}'
+    rounded: '{rounded.dialog}'
+    padding: 28px
 ---
 
-# Mapsy design system
+# Design System: Mapsy
 
 ## Overview
 
-Misty ridges sit behind a translucent map of India. Blue pins and fine state boundaries keep the geography legible as the landscape shifts from daylight to night.
+**Creative North Star: "The monochrome atlas"**
 
-The chapter list shares one sheet. Each row pairs a landscape thumbnail with the chapter name and progress. A stronger frost behind questions and dialogs gives longer text a steadier background.
+A folded map marks the header. A fine dot grid surrounds India, and a plain sheet beside it holds the current task. Thin rules separate chapters so the eye can follow a place from the list to the map.
+
+As students explore a chapter, the map shows the places they will practise. When they start, the chapter name moves into the question panel. The map stays in view.
 
 **Key Characteristics**
 
-- One continuous landscape behind the map and controls.
-- Inset highlights on curved edges.
-- Deep blue for the main action.
+- One map shared by chapter previews and questions.
+- Black and white controls with a matching map in each theme.
+- Line drawings for chapters and distinct shapes for answers.
 
 ## Colors
 
+The light theme uses the tokens above. The dark theme changes the controls, map and labels together. System follows the device preference.
+
 ### Primary
 
-Use action blue for filled buttons and progress. Link blue carries quiet actions and focus rings.
-
-### Secondary
-
-Pine confirms a correct answer. Brick marks errors and urgent timers. On the map, orange identifies the question and green locates the target.
+Ink carries text, progress, selected controls and primary actions. Paper fills the workspace and reverses the text on solid buttons. In dark mode, ink becomes near white (`#fafafa`) and paper becomes charcoal (`#151515`). Primary hover shifts to `#dedede`.
 
 ### Neutral
 
-Ink and slate distinguish names from supporting text. Mist sits beneath the scenery and ice fills fields. Night mode reverses the text contrast, darkens the ridges and lightens map markers.
+| Role | Light | Dark |
+| --- | --- | --- |
+| Supporting text | `#616161` | `#afafaf` |
+| Hovered rows and segmented tracks | `#f4f4f4` | `#232323` |
+| Dividers and control edges | `#e5e5e5` / `#d6d6d6` | `#303030` / `#404040` |
+| Field border | `#858585` | `#858585` |
+| Map canvas and grid dots | `#f8f8f8` / `#dadada` | `#0c0c0c` / `#2a2a2a` |
+| Land and coastline | `#fff` / `#ddd` | `#212121` / `#303030` |
+| State borders and selected states | `#828282` / `#505050` | `#898989` / `#bababa` |
+| Compass shade | `#a3a3a3` | `#858585` |
+
+**The Answer Rule.** Pair a written verdict with a filled check, an outlined cross or an information icon. For a missed point, draw a dashed line from the student's pin to the target ring.
 
 ## Typography
 
-Use the platform interface font throughout. Set chapter names slightly heavier than body copy (605) and details smaller (0.84375rem). Use tabular figures for timers, XP and zoom.
+Geist is embedded for offline use, with Helvetica Neue and the system sans serif as fallbacks. Use tabular figures for timers, XP and zoom.
+
+### Hierarchy
+
+- **Headings** use weight 600. The library heading shrinks to 2rem on short desktops. At 860px and below, use 1.875rem for the main heading and 1.5rem for the question.
+- **Chapter rows** pair a medium name with a smaller, muted progress line. The name shrinks to 0.9375rem on stacked layouts.
+- **Actions** use 0.875rem labels. Primary labels step up to 0.9375rem at the same weight.
+- **Map labels** use 9px text inside the SVG so names scale with the geography. A 2px land-coloured stroke keeps them distinct from state boundaries. In forced colours, use the system highlight for marked states and preview dots.
+- **Scores** use 3.75rem at weight 600 with a muted 2rem denominator.
 
 ## Layout
 
-Centre the workspace within 1200px. The map sits on the left. The chapter and quiz panels on the right take 40% with a 406px minimum. At 860px and below, place the home map above the chapters. During practice the prompt leads, followed by the map and answer controls.
+The header spans the viewport with a 68px minimum height plus the safe area. A sticky map takes the space left by the right column (`clamp(438px,40%,700px)`). Centre the task within 640px, or 550px for the welcome form. Allow 36px above and below it and `clamp(24px,4vw,76px)` on each side. Keep 10px between tools and 24px between major groups.
+
+On desktops up to 805px tall, the header drops to 60px and library and practice padding drops to 24px vertically. At 1080px wide and below, side padding becomes 28px.
+
+At 860px and below, move subjects to the second header row. Stack the home map above the library. During practice, put the prompt and timer before the map and the answers below it. Move zoom controls to the right edge. Side padding becomes 20px, then 14px at 365px and below.
 
 ## Elevation & Depth
 
-Combine an inset rim with a short shadow on controls and a broader shadow on sheets. Frost the backdrop with `blur(22px) saturate(145%)`. Use opaque surfaces when the user requests reduced transparency or more contrast.
+Keep the map and task panels flat. A 1px divider separates them. Use the following shadows only where controls or labels sit above another surface.
+
+- **Controls** use `0 2px 4px rgb(0 0 0 / 5%)` for map tools, the 1v1 button and selected segments. Raise opacity to 15% in dark mode.
+- **Overlays** use `0 12px 36px rgb(0 0 0 / 15%)` for dialogs, About and expanded place labels. Raise opacity to 40% in dark mode.
+- **Pins** use a `0 2px 2px` drop shadow. Pins and dialog backdrops share black at 38% in light mode and 65% in dark mode.
 
 ## Shapes
 
-Round the outer sheets more generously than the fields inside them. At 540px and below, reduce sheet corners to 27px. Keep utility buttons circular and text actions pill-shaped.
+Use 8px corners on buttons, inputs and zoom controls, 10px on segmented tracks, 12px on About and 16px on dialogs. Keep the full-height 1v1 drawer square. Settings switches have a 42 × 24px track with a 30px radius and an 18px circular thumb. Use rounded strokes on 18px line icons. Place pins have circular 44px hit areas.
 
 ## Components
 
-- **Actions** use a blue fill for the next step, a translucent face for alternatives and plain blue text for “I’ll do it later”. Disabled primary actions lose the shadow.
-- **Fields** show a blue focus outline and a brick border with an error message for invalid nicknames.
-- **Subject switch** places a raised selection inside a shared glass track.
-- **Chapter rows** separate the copy with fine rules that start after the thumbnails.
-- **Place pins** lift 4px on hover. Pressing a pin keeps its label visible.
+- **Actions** use a solid fill for the next step, a fine border for alternatives and a transparent face for quiet actions. The default minimum height is 44px, rising to 46px for standalone primary buttons and 48px for Zen Mode. Disabled primary actions use muted text on a subtle fill. Keyboard focus has a 2px ink outline with a 3px offset.
+- **Fields** use a 1px border and an ink caret. Pair an inset ink line with an error message for invalid nicknames.
+- **Subjects** sit directly in the header. The current subject has a 2px underline and weight 580. Use inset segmented controls for appearance, question mode and match timing.
+- **Chapters** share one surface. Pair a 48 × 44px line drawing with the chapter name, question count or progress, and a trailing chevron. Hover or keyboard focus previews dots and shaded states without changing zoom. At 860px and below or with a coarse pointer, a separate 44px button pins the preview. Escape clears it.
+- **Map controls** sit over a 17px dot grid. Keep state boundaries 1px wide through zoom. Show keyboard instructions when the map gains keyboard focus. Place pins narrow from 31px to 22px on stacked layouts. They lift 3px on hover. At 570px and below, reveal the name on hover, focus or press.
+- **Quiz entry** moves the selected chapter name into the desktop question panel over 310ms. Fade the other parts in over 280ms, moving 16px horizontally on desktop or 8px vertically on small screens. Stagger starts by 24ms up to 72ms. Skip these animations for reduced motion.
+- **Dialogs** use 28px padding, reduced to 22px on stacked layouts. The standard width caps at 440px and the leaderboard at 510px. The 1v1 drawer opens from the right at up to 460px wide.
 
 ## Do's and Don'ts
 
-- Keep a 44px minimum button height for touch.
-- Reveal place names on keyboard focus as well as hover.
+### Do
 
-- Keep chapter rows on one shared surface.
-- Outline the selected subject in high contrast mode.
+- **Do** keep touch buttons at least 44px tall.
+- **Do** reveal place details on keyboard focus as well as hover.
+- **Do** retain the subject underline and outline selected segments when more contrast is requested.
+
+### Don't
+
+- **Don't** give individual chapter rows their own shadows.
+- **Don't** rely on colour alone to distinguish correct answers from misses.
+- **Don't** move the map with the incoming question panel.

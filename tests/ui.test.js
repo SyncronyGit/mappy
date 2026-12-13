@@ -1,0 +1,87 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { chromium } from 'playwright';
+import { source } from './database.js';
+
+async function practice(t, options) {
+  const browser = await chromium.launch({executablePath:process.env.CHROMIUM_PATH});
+  t.after(()=>browser.close());
+  const page = await browser.newPage(options);
+  page.setDefaultTimeout(5000);
+  const errors=[];
+  page.on('pageerror', e=>errors.push(e.message));
+  t.after(()=>assert.deepEqual(errors,[]));
+  await page.route('**/*', route=>route.fulfill(route.request().isNavigationRequest()
+    ? {contentType:'text/html', body:source}
+    : {json:[], headers:{'Access-Control-Allow-Origin':'*'}}));
+  await page.goto('http://localhost/');
+  return page;
+}
+
+test('chapter previews follow keyboard and pointer without starting a run', async t=>{
+  const page=await practice(t,{viewport:{width:1280,height:800},colorScheme:'light'});
+  await page.click('#nickSubmit');
+  assert.equal(await page.getAttribute('#nickname','aria-invalid'),'true');
+  await page.fill('#nickname','Mira');
+  await page.click('.label-toggle');
+  assert.equal(await page.inputValue('#nickname'),'Mira');
+  await page.click('#nickSubmit');
+  await page.mouse.move(0,0);
+  await page.hover('[data-preview="3"] + .chapter');
+  assert.equal(await page.locator('.preview-dot').count(),8);
+  await page.mouse.move(0,0);
+  await page.keyboard.press('Tab');
+  await page.focus('[data-preview="4"] + .chapter');
+  assert.ok(await page.locator('.state.selected').count()>1);
+  await page.keyboard.press('Escape');
+  assert.equal(await page.locator('.state.selected').count(),0);
+  assert.equal(await page.evaluate(()=>Object.keys(localStorage).some(key=>key.startsWith('fieldatlas2.run'))),false);
+  await page.click('[data-subject="History"]');
+  await page.hover('.chapter');
+  assert.equal(await page.locator('.preview-dot').count(),3);
+  const map=await page.locator('#atlas').boundingBox();
+  await page.click('.chapter');
+  assert.deepEqual(await page.locator('#atlas').boundingBox(),map);
+  assert.equal(await page.locator('.preview-dot').count(),0);
+  assert.ok(await page.isVisible('#guess'));
+  await page.fill('#guess','draft');
+  await page.click('.label-toggle');
+  assert.equal(await page.inputValue('#guess'),'draft');
+  await page.click('#themeToggle');
+  await page.reload();
+  assert.equal(await page.getAttribute('html','data-theme'),'dark');
+  await page.click('.chapter');
+  assert.equal(await page.inputValue('#guess'),'draft');
+});
+
+test('touch previews, labels and map answers work with reduced motion', async t=>{
+  const page=await practice(t,{
+    viewport:{width:390,height:844},hasTouch:true,colorScheme:'dark',reducedMotion:'reduce'
+  });
+  await page.tap('#skipNickname');
+  await page.tap('[data-preview="3"]');
+  assert.equal(await page.locator('.preview-dot').count(),8);
+  await page.tap('[aria-label="Zoom in"]');
+  await page.tap('.label-toggle');
+  assert.equal(await page.getAttribute('[data-preview="3"]','aria-pressed'),'true');
+  assert.equal(await page.textContent('#zoomLevel'),'125%');
+  await page.tap('[data-preview="3"] + .chapter');
+  assert.equal(await page.evaluate(()=>document.getAnimations().length),0);
+  const box=await page.locator('#atlas').boundingBox();
+  await page.touchscreen.tap(box.x+box.width/2,box.y+box.height/2);
+  assert.ok(await page.isEnabled('#check'));
+  await page.tap('#check');
+  assert.ok(await page.isVisible('.target-ring'));
+  assert.doesNotMatch(await page.innerText('.feedback'),/green|blue/i);
+  await page.tap('.inspect');
+  assert.notEqual(await page.textContent('#zoomLevel'),'100%');
+  await page.click('.brand');
+  for(const width of [320,375,425,768,861,1024]){
+    await page.setViewportSize({width,height:780});
+    const overflow=await page.evaluate(()=>{
+      document.documentElement.style.fontSize='200%';
+      return document.documentElement.scrollWidth-innerWidth;
+    });
+    assert.equal(overflow,0,'Overflow at '+width);
+  }
+});

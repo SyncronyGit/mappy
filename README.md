@@ -8,11 +8,17 @@ Map pins and scoring circles are approximate and are meant for revision. For the
 
 And this is vibecoded thank you big man GPT
 
+## Map practice
+
+Enter a nickname or choose **Continue as guest**. Sharing XP on the public leaderboard is optional. Hover over a chapter or focus it with the keyboard to preview its locations on the map. On a touchscreen, tap the chapter icon to toggle the preview. Select the chapter title to practise.
+
+Use the sun or moon in the header to switch between light and dark. Select **System** in Settings to follow your device. Use the layers button to show state names. With the map focused, use + and − to zoom and 0 to reset.
+
 ## 1v1 matches
 
 Open **1v1** beside the XP leaderboard. Copy your eight-character room code or enter a friend’s code to join them. Closing the sidebar keeps you in the room. **Leave** exits it.
 
-The host can mix Geography and History chapters. Expand **Playlist** to remove chapters or drag the three-line handles. With a handle focused, use the up and down arrow keys. Once both players are in the room, the header turns green and says **Ready**. Add at least one chapter and select **Start match**.
+The host can mix Geography and History chapters. Expand **Playlist** to remove chapters or drag the three-line handles. With a handle focused, use the up and down arrow keys. Once both players are in the room, the **1v1** button changes to **Ready**. Add at least one chapter and select **Start match**.
 
 Both players get the same shuffled questions in chapter order. Each question lasts 25 seconds by default. The host can also choose 15 or 45 seconds. Lock in one answer or skip. The answer appears when both players finish or the timer expires. Each correct answer gives one point and the usual chapter XP. The higher score wins, and equal scores draw. Leaving during a match forfeits it.
 
