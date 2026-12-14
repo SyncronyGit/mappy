@@ -172,3 +172,67 @@ test('joining later with a taken name keeps XP private until retry succeeds',asy
   await page.waitForSelector('#nicknameBox',{state:'hidden'});
   assert.equal((await profile()).joined,true);
 });
+
+test('solo timers repair old saves and practice mode follows the run',async t=>{
+  const page=await practice(t,{viewport:{width:375,height:800}});
+  await page.click('#skipNickname');
+  await page.evaluate(()=>{
+    save('settings',{seconds:1e31,shuffle:false});
+    save('run3',{...fresh(3),limit:1e34,remaining:1e34});
+  });
+  await page.reload();
+  assert.equal(await page.locator('#seconds').count(),0);
+  await page.click('[data-preview="3"] + .chapter');
+  assert.equal(await page.evaluate(()=>session.limit),25000);
+  assert.match(await page.innerText('#clock strong'),/^2[0-5]s$/);
+  await page.click('[data-mode=identify]');
+  await page.fill('#guess',await page.evaluate(()=>question().names[0]));
+  await page.click('#check');
+  assert.equal(await page.innerText('#xpTotal'),'0');
+  await page.click('.feedback .primary');
+  await page.waitForSelector('#guess');
+  await page.click('[data-mode=locate]');
+  await page.click('button[onclick="grade(true)"]');
+  await page.click('.feedback .primary');
+  assert.equal(await page.getAttribute('[data-mode=locate]','aria-pressed'),'true');
+  await page.reload();
+  await page.click('[data-preview="3"] + .chapter');
+  assert.equal(await page.getAttribute('[data-mode=locate]','aria-pressed'),'true');
+});
+
+test('reveals and retries give no XP and restarts share a daily question limit',async t=>{
+  const page=await practice(t,{});
+  await page.click('#skipNickname');
+  const scores=await page.evaluate(()=>{
+    settings.timed=false;
+    settings.shuffle=false;
+    const answer=()=>{ $('#guess').value=question().names[0];grade(false);return player.xp };
+    start(1);
+    grade(true);
+    advance();
+    previousQuestion();
+    const totals=[answer()];
+    for(let i=0;i<3;i++){
+      session=fresh(1);
+      play(true);
+      totals.push(answer());
+    }
+    totals.push(awardXP(bank[0],{}));
+    return totals;
+  });
+  assert.deepEqual(scores,[0,15,28,28,0]);
+});
+
+test('top three ranked players have accessible medals, then numeric ranks',async t=>{
+  const page=await practice(t,{viewport:{width:320,height:720}});
+  await page.route('**/mappy_board',route=>route.fulfill({
+    json:[40,30,20,10,0].map(xp=>({id:String(xp),name:'LongLeaderboardName',xp})),
+    headers:{'Access-Control-Allow-Origin':'*'}
+  }));
+  await page.click('#skipNickname');
+  await page.click('#xpButton');
+  await page.waitForSelector('#rankList li');
+  assert.deepEqual(await page.locator('.rank[role=img]').evaluateAll(rows=>rows.map(el=>el.title)),['Gold · 1st place','Silver · 2nd place','Bronze · 3rd place']);
+  assert.equal(await page.locator('.rank').last().innerText(),'4');
+  assert.ok(await page.locator('#rankList').evaluate(el=>el.scrollWidth<=el.clientWidth));
+});

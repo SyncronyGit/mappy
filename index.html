@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="application-version" content="1.1.0">
+<meta name="application-version" content="1.1.2">
 <title>Mapsy · Class 10 map practice</title>
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHN0eWxlPkBtZWRpYShwcmVmZXJzLWNvbG9yLXNjaGVtZTpkYXJrKXtzdmd7Y29sb3I6d2hpdGV9fTwvc3R5bGU+PHBhdGggZmlsbD0iY3VycmVudENvbG9yIiBkPSJNMSA3IDEwIDJ2MjNsLTkgNXptMTEtNSA5IDV2MjNsLTktNXptMTEgNSA4LTV2MjNsLTggNXoiLz48L3N2Zz4=">
 <style>
@@ -90,7 +90,7 @@ button:disabled {opacity:.52;cursor:default}
 button.circle {width:44px;padding:0;align-self:center}
 .visually-hidden {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 .symbols {position:absolute;width:0;height:0;overflow:hidden}
-.icon {width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.icon {display:block;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 .primary {color:var(--paper);background:var(--ink);border-color:transparent;font-size:.9375rem;min-height:46px}
 .primary:disabled {background:var(--subtle);color:var(--muted);opacity:1}
 :is(.quiet,.brand,.chapter,.segments button,.zoom button,.place,.review-list summary,.circle,header button,header summary) {
@@ -174,7 +174,7 @@ main {flex:1;display:grid;grid-template-columns:minmax(0,1fr)}
 .chapter-row:last-child {border-bottom:0}
 .chapter {flex:1;min-width:0;padding:14px 0;gap:15px;justify-content:flex-start;text-align:left}
 .chapter .thumb {width:48px;height:44px;display:grid;place-items:center;flex:none}
-.thumb svg {width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.thumb svg {width:32px;height:32px;stroke-width:1.5}
 .chapter-copy {display:grid;gap:4px;min-width:0;overflow-wrap:anywhere}
 .chapter strong {font-size:1rem;line-height:1.3;letter-spacing:-.018em}
 .chapter small {font-weight:420}
@@ -266,7 +266,7 @@ progress::-moz-progress-bar {background:var(--ink)}
 .prompt small {display:block;margin-top:12px}
 .prompt h1 {font-size:1.875rem;margin-bottom:8px}
 .clock {font-size:.875rem;justify-content:flex-start;margin:24px 0 14px;font-variant-numeric:tabular-nums}
-.clock strong {min-width:3ch}
+.clock strong {flex:none;min-width:3ch;white-space:nowrap}
 .clock-track {height:3px}
 .clock-fill {background:var(--ink);display:block;height:100%;transform-origin:left}
 .clock.urgent strong {background:var(--ink);color:var(--paper);border-radius:4px;text-align:center}
@@ -329,17 +329,20 @@ legend {padding:0;font-weight:540}
 #prefs input[type=checkbox]::before {content:"";display:block;border-radius:50%;background:var(--paper);width:18px;height:18px;transition:transform .2s var(--ease)}
 #prefs input[type=checkbox]:checked {background:var(--ink)}
 #prefs input[type=checkbox]:checked::before {transform:translateX(18px)}
-#prefs input[type=number] {max-width:80px;text-align:center;padding:6px;min-height:44px}
-#seconds:disabled {opacity:.6}
 #prefs .note {margin-top:9px}
 #prefs>small {display:block;text-align:center;margin-top:8px}
 .clear-data {color:var(--muted);text-decoration:underline;text-underline-offset:3px}
 #xpBoard {width:min(510px,100% - 28px)}
 #xpBoard>p {font-size:.875rem}
-#rankList {padding-inline-start:32px;max-height:42svh;overflow:auto;scrollbar-width:thin;font-variant-numeric:tabular-nums}
-#rankList li {padding:10px 8px 10px 2px;border-bottom:1px solid var(--rule);overflow-wrap:anywhere}
-#rankList li::marker {color:var(--muted);font-size:.8125rem}
-#rankList b {float:right;margin-left:6px;font-weight:570}
+#rankList {padding-inline-start:0;max-height:42svh;overflow:auto;scrollbar-width:thin;font-variant-numeric:tabular-nums}
+#rankList li {display:flex;align-items:center;gap:10px;padding:9px 4px;border-bottom:1px solid var(--rule);overflow-wrap:anywhere}
+#rankList .rank {width:32px;height:32px;flex:none;display:grid;place-items:center;color:var(--muted);font-size:.875rem;border-radius:50%}
+#rankList .rank .icon {width:21px;height:21px}
+#rankList li:nth-child(-n+3) {font-weight:600}
+#rankList li:first-child .rank {background:#ffedb2;color:#795000}
+#rankList li:nth-child(2) .rank {background:#e2e8f0;color:#40506a}
+#rankList li:nth-child(3) .rank {background:#ffe1ca;color:#8b411d}
+#rankList b {flex:none;margin-left:auto;font-weight:570}
 #shareStatus {margin:14px 0}
 #zenIntro {text-align:center}
 #zenBeat {font-size:3.75rem;margin:16px auto}
@@ -487,7 +490,7 @@ body.matching :is(.brand,#xpButton):disabled {opacity:1}
   .chapter-row [data-preview] {
     display:inline-flex;width:44px;color:var(--ink);border:1px solid var(--edge);
   }
-  .chapter-row [data-preview] .icon {width:32px;height:32px;stroke-width:1.8}
+  .chapter-row [data-preview] .icon {width:24px;height:24px}
   .library .chapter .thumb {display:none}
   .library .chapter-row {gap:10px}
   #duelButton {min-height:44px}
@@ -612,56 +615,40 @@ body.matching :is(.brand,#xpButton):disabled {opacity:1}
 </head>
 <body>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-  <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M2.5 12h19M4.5 6.3q7.5 3 15 0M4.5 17.7q7.5-3 15 0"/></symbol>
-  <symbol id="museum" viewBox="0 0 24 24"><path d="M2 8h20L12 2.5zM5 11v6m4.7-6v6m4.6-6v6m4.7-6v6M3.5 19h17M2 22h20"/></symbol>
-  <symbol id="swords" viewBox="0 0 24 24"><path d="M15.7 17.8 3.5 5.6 3 2.8l2.9.5 12.2 12.2m-4.3 4.3 6-6m-2.9 3 4.2 4.2m-1.2.8 2-2M8.2 17.8l2.1-2.1m-4.4-.2 2.3-2.3m5-5 5-4.9 2.9-.5-.5 2.8-5 5m-5.4 9.2-6-6m2.9 3L2.9 21m1.2.8-2-2"/></symbol>
-  <symbol id="cross" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
-  <symbol id="grip" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
-  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M4 15q-1-1-1-3V6q0-3 3-3h6q2 0 3 1"/></symbol>
-  <symbol id="checkmark" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
-  <symbol id="bolt" viewBox="0 0 24 24"><path fill="currentColor" d="M14 2 4.6 13h6.8L10 22l9.4-11h-6.8z"/></symbol>
-  <symbol id="moon" viewBox="0 0 24 24"><path d="M20.9 14a9 9 0 1 1-11-11 8 8 0 0 0 11 11Z"/></symbol>
-  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19m0-14-1.4 1.4M6.4 17.6 5 19"/></symbol>
-  <symbol id="gear" viewBox="0 0 24 24"><path d="m10 2-.6 2.3-2.1.9-2.1-1-2 2 1 2.2-.8 2L1.5 11v2l2.1.7.8 2-1 2.1 2 2 2.1-1 2 .8.6 2.4h3.8l.6-2.4 2-.8 2.1 1 2-2-1-2.1.8-2 2.1-.7v-2l-2.1-.7-.8-2 1-2.1-2-2-2.1 1-2-.8L14 2z"/><circle cx="12" cy="12" r="3.5"/></symbol>
-  <symbol id="zen" viewBox="0 0 24 24"><path d="M12 20C6 14 7.4 8 12 3c4.6 5 6 11 0 17ZM8 10 2 8q0 12 10 12 10 0 10-12l-6 2"/></symbol>
-  <symbol id="chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
-  <symbol id="back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
-  <symbol id="again" viewBox="0 0 24 24"><path d="M4 4v6h6m-6 0a8.5 8.5 0 1 1 .8 6"/></symbol>
-  <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14m8-14v14"/></symbol>
-  <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
-  <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
-  <symbol id="fit" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5"/></symbol>
-  <symbol id="layers" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8Zm-10 9 10 5 10-5M2 16l10 5 10-5"/></symbol>
-  <symbol id="timer" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
-  <symbol id="flag" viewBox="0 0 24 24"><path d="M5 22V4q3-2 7 0t7 0v10q-3 2-7 0t-7 0"/></symbol>
-  <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-5m0-3v-.2"/></symbol>
-  <symbol id="fold" viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"/></symbol>
-  <symbol id="topic-1" viewBox="0 0 48 44">
-    <path d="m4 18 20-10 20 10-20 10zM4 18v10l20 10 20-10V18M24 28v10M4 23l20 10 20-10"/>
-    <path d="m10 21 8-4 8 1 9-4M15 23.5l7-3 7 1 10-5M14 13l4 2 7-1 5-3"/>
-  </symbol>
-  <symbol id="topic-3" viewBox="0 0 48 44">
-    <path d="M5 12h38M8 12V8h32v4M9 12 6 29m33-17 3 17M16 12l-2 15m18-15 2 15M24 12v17M6 20h8m20 0h8M18 17h12M18 21h12"/>
-    <path d="M3 30q3-3 7 0t7 0 7 0 7 0 7 0 7 0M3 35q3-3 7 0t7 0 7 0 7 0 7 0 7 0"/>
-  </symbol>
-  <symbol id="topic-4" viewBox="0 0 48 44">
-    <path d="M8 37 33 12M14 31q-8 0-8-10 8 1 8 10Zm6-6q-8 0-8-10 8 1 8 10Zm6-6q-8 0-8-10 8 1 8 10ZM15 30q0 8 10 8-1-8-10-8Zm6-6q0 8 10 8-1-8-10-8Zm6-6q0 8 10 8-1-8-10-8ZM29 16q-1-10 10-11-1 11-10 11Z"/>
-  </symbol>
-  <symbol id="topic-5" viewBox="0 0 48 44">
-    <path d="m4 34 14-24 7 12 7-16 12 28ZM12 20l5 2 3-4 4 3m1 1 7 12M28 16l4 2 4-3M4 34l14-10-1 10m1-24v7m14-11-1 8m1 6 10 14"/>
-  </symbol>
-  <symbol id="topic-6" viewBox="0 0 48 44">
-    <path d="M5 36V14l12 7v-7l12 7v-7l13 7v15zM32 15l1-9h5l1 13M33 10h5M10 26h5v5h-5zm11 0h5v5h-5zm11 0h5v5h-5z"/>
-  </symbol>
-  <symbol id="topic-7" viewBox="0 0 48 44">
-    <path d="M3 27h42M3 23Q12 20 14 7q10 27 20 0 2 13 11 16M14 7v25M34 7v25M8 21v6m11-10v10m5-7v7m5-10v10m11-6v6M3 35q3-2 7 0t7 0 7 0 7 0 7 0 7 0"/>
-  </symbol>
-  <symbol id="topic-8" viewBox="0 0 48 44">
-    <path d="M4 17 24 6l20 11H4Zm4 3h32M10 20v12m7-12v12m7-12v12m7-12v12m7-12v12M6 33h36M3 37h42"/><circle cx="24" cy="13" r="1.5"/>
-  </symbol>
-  <symbol id="topic-9" viewBox="0 0 48 44">
-    <path d="M10 38V6m0 2c12-7 18 6 30-1v19c-12 7-18-6-30 1m0-13c12-7 18 6 30-1m-30 8c12-7 18 6 30-1M5 38h10"/>
-  </symbol>
+  <!-- Lucide v1.91.0, license below -->
+  <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /><path d="M2 12h20" /></symbol>
+  <symbol id="museum" viewBox="0 0 24 24"><path d="M10 18v-7" /><path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z" /><path d="M14 18v-7" /><path d="M18 18v-7" /><path d="M3 22h18" /><path d="M6 18v-7" /></symbol>
+  <symbol id="swords" viewBox="0 0 24 24"><path d="m13 19 6-6" /><path d="M14.5 17.5 3.586 6.586A2 2 0 0 1 3 5.172V3h2.172a2 2 0 0 1 1.414.586L17.5 14.5" /><path d="m14.828 6.172 2.586-2.586A2 2 0 0 1 18.828 3H21v2.172a2 2 0 0 1-.586 1.414l-2.586 2.586" /><path d="m16 16 4 4" /><path d="m19 21 2-2" /><path d="m5 14 4 4" /><path d="m5 21-2-2" /><path d="M7.5 16.5 4 20" /></symbol>
+  <symbol id="cross" viewBox="0 0 24 24"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></symbol>
+  <symbol id="grip" viewBox="0 0 24 24"><path d="M4 5h16" /><path d="M4 12h16" /><path d="M4 19h16" /></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></symbol>
+  <symbol id="checkmark" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+  <symbol id="bolt" viewBox="0 0 24 24"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z" /></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" /></symbol>
+  <symbol id="gear" viewBox="0 0 24 24"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" /><circle cx="12" cy="12" r="3" /></symbol>
+  <symbol id="zen" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" /><path d="M12 16.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 1 1 12 7.5a4.5 4.5 0 1 1 4.5 4.5 4.5 4.5 0 1 1-4.5 4.5" /><path d="M12 7.5V9" /><path d="M7.5 12H9" /><path d="M16.5 12H15" /><path d="M12 16.5V15" /><path d="m8 8 1.88 1.88" /><path d="M14.12 9.88 16 8" /><path d="m8 16 1.88-1.88" /><path d="M14.12 14.12 16 16" /></symbol>
+  <symbol id="chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></symbol>
+  <symbol id="back" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7" /><path d="M19 12H5" /></symbol>
+  <symbol id="again" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /><path d="M3 3v5h5" /></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><rect x="14" y="3" width="5" height="18" rx="1" /><rect x="5" y="3" width="5" height="18" rx="1" /></symbol>
+  <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14" /></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14" /><path d="M12 5v14" /></symbol>
+  <symbol id="fit" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3" /><path d="M21 8V5a2 2 0 0 0-2-2h-3" /><path d="M3 16v3a2 2 0 0 0 2 2h3" /><path d="M16 21h3a2 2 0 0 0 2-2v-3" /></symbol>
+  <symbol id="layers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" /><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" /><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /></symbol>
+  <symbol id="timer" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></symbol>
+  <symbol id="flag" viewBox="0 0 24 24"><path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528" /></symbol>
+  <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M12 16v-4" /><path d="M12 8h.01" /></symbol>
+  <symbol id="fold" viewBox="0 0 24 24"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z" /><path d="M15 5.764v15" /><path d="M9 3.236v15" /></symbol>
+  <symbol id="topic-1" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" /><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" /><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /></symbol>
+  <symbol id="topic-3" viewBox="0 0 24 24"><path d="M11 11.31c1.17.56 1.54 1.69 3.5 1.69 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" /><path d="M11.75 18c.35.5 1.45 1 2.75 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" /><path d="M2 10h4" /><path d="M2 14h4" /><path d="M2 18h4" /><path d="M2 6h4" /><path d="M7 3a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1L10 4a1 1 0 0 0-1-1z" /></symbol>
+  <symbol id="topic-4" viewBox="0 0 24 24"><path d="M2 22 16 8" /><path d="M3.47 12.53 5 11l1.53 1.53a3.5 3.5 0 0 1 0 4.94L5 19l-1.53-1.53a3.5 3.5 0 0 1 0-4.94" /><path d="M7.47 8.53 9 7l1.53 1.53a3.5 3.5 0 0 1 0 4.94L9 15l-1.53-1.53a3.5 3.5 0 0 1 0-4.94" /><path d="M11.47 4.53 13 3l1.53 1.53a3.5 3.5 0 0 1 0 4.94L13 11l-1.53-1.53a3.5 3.5 0 0 1 0-4.94" /><path d="M20 2h2v2a4 4 0 0 1-4 4h-2V6a4 4 0 0 1 4-4" /><path d="M11.47 17.47 13 19l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L5 19l1.53-1.53a3.5 3.5 0 0 1 4.94 0" /><path d="M15.47 13.47 17 15l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L9 15l1.53-1.53a3.5 3.5 0 0 1 4.94 0" /><path d="M19.47 9.47 21 11l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L13 11l1.53-1.53a3.5 3.5 0 0 1 4.94 0" /></symbol>
+  <symbol id="topic-5" viewBox="0 0 24 24"><path d="M9.895 2.553a1 1 0 0 0-1.777-.021l-.061.135-6 17A1 1 0 0 0 3 21h18a1 1 0 0 0 .942-1.336l-5-14a1 1 0 0 0-1.717-.296l-1.208 1.993a1 1 0 0 1-1.752-.067z" /></symbol>
+  <symbol id="topic-6" viewBox="0 0 24 24"><path d="M12 16h.01" /><path d="M16 16h.01" /><path d="M3 19a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.5a.5.5 0 0 0-.769-.422l-4.462 2.844A.5.5 0 0 1 15 10.5v-2a.5.5 0 0 0-.769-.422L9.77 10.922A.5.5 0 0 1 9 10.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2z" /><path d="M8 16h.01" /></symbol>
+  <symbol id="topic-7" viewBox="0 0 24 24"><path d="M10 9.728V16" /><path d="M14 9.728V16" /><path d="M18 20V4" /><path d="m22 11-4-4A7.5 7.5 0 0 1 6 7l-4 4" /><path d="M22 16H2" /><path d="M6 20V4" /></symbol>
+  <symbol id="topic-8" viewBox="0 0 24 24"><path d="M10 18v-7" /><path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z" /><path d="M14 18v-7" /><path d="M18 18v-7" /><path d="M3 22h18" /><path d="M6 18v-7" /></symbol>
+  <symbol id="topic-9" viewBox="0 0 24 24"><path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528" /></symbol>
+  <symbol id="medal" viewBox="0 0 24 24"><path d="M7.21 15 2.66 7.14a2 2 0 0 1 .13-2.2L4.4 2.8A2 2 0 0 1 6 2h12a2 2 0 0 1 1.6.8l1.6 2.14a2 2 0 0 1 .14 2.2L16.79 15" /><path d="M11 12 5.12 2.2" /><path d="m13 12 5.88-9.8" /><path d="M8 7h8" /><circle cx="12" cy="17" r="5" /><path d="M12 18v-2h-.5" /></symbol>
 </svg>
 <header>
   <button class="brand" onclick="goHome()" aria-label="Mapsy chapter menu"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M1 7 10 2v23l-9 5zm11-5 9 5v23l-9-5zm11 5 8-5v23l-8 5z"/></svg>Mapsy</button>
@@ -770,7 +757,7 @@ body.matching :is(.brand,#xpButton):disabled {opacity:1}
 <p id="connection" class="note" role="status" hidden></p>
 <dialog id="xpBoard" aria-labelledby="boardTitle">
   <h2 id="boardTitle">XP leaderboard</h2>
-  <p>Top 100 players. Earn 15 XP per correct answer on your first run of each set today. Replays pay 2 XP less, down to 5 XP. Rates reset at midnight India time.</p>
+  <p>Top 100 players. Earn up to 15 XP for a correct first try, twice per question each day across all modes. Switching modes reveals the answer, so that question is practice only. Resets at midnight India time.</p>
   <ol id="rankList"></ol>
   <p id="shareStatus" role="status"></p>
   <div class="actions">
@@ -792,14 +779,13 @@ body.matching :is(.brand,#xpButton):disabled {opacity:1}
   <label>Show state names<input type="checkbox" id="names"></label>
   <label>Shuffle question order<input type="checkbox" id="shuffleOrder"></label>
   <label>Question timer<input type="checkbox" id="timerEnabled"></label>
-  <label for="seconds">Seconds per question<input type="number" min="1" step="1" id="seconds" required></label>
-  <p class="note">Timer changes apply from the next question.</p>
+  <p class="note">Timed practice gives you 25 seconds per question. Changes apply from the next question.</p>
   <div class="stack">
     <button class="primary" onclick="closeSettings()">Done</button>
     <button type="button" id="editNickname" onclick="prefs.close();pickNickname()">Change nickname</button>
     <button type="button" class="quiet clear-data" onclick="clearMapsy()">Clear all data</button>
   </div>
-  <small>Mapsy v1.1.0</small>
+  <small>Mapsy v1.1.2</small>
 </dialog>
 <dialog id="pauseDialog" aria-labelledby="pauseTitle">
   <h2 id="pauseTitle">Practice paused</h2><p>Your place is saved.</p>
@@ -957,7 +943,8 @@ function alignSubject(animate=false){
 }
 const subjectSize=new ResizeObserver(()=>alignSubject());
 document.querySelectorAll('#subject,#subject button').forEach(el=>subjectSize.observe(el));
-const settings={shuffle:true,timed:true,names:false,seconds:25,...savedSettings};
+const settings={shuffle:true,timed:true,names:false,...savedSettings};
+delete settings.seconds;
 settings.theme=themeOptions.some(option=>option.value===savedSettings.theme)?savedSettings.theme
  :typeof savedSettings.dark==='boolean'?(savedSettings.dark?'dark':'light'):'system';
 delete settings.dark;
@@ -978,10 +965,10 @@ function setTheme(theme){
  applyTheme();
 }
 function apply(){
+ $('#shuffleOrder').checked=settings.shuffle;
+ $('#timerEnabled').checked=settings.timed;
  applyTheme();
  $('#names').checked=settings.names;
- $('#seconds').value=settings.seconds;
- $('#shuffleOrder').checked=settings.shuffle;$('#timerEnabled').checked=settings.timed;$('#seconds').disabled=!settings.timed;
 }
 function toggleTheme(){
  setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
@@ -993,7 +980,6 @@ $('#names').onchange=e=>{
  $('.chart')?.classList.toggle('with-labels',settings.names);
  $('.label-toggle')?.setAttribute('aria-pressed',settings.names);
 };
-$('#timerEnabled').onchange=e=>$('#seconds').disabled=!e.target.checked;
 function openSettings(){
   pauseClock();
   apply();
@@ -1020,10 +1006,8 @@ window.addEventListener('storage',event=>{
  if(event.key==='fieldatlas2.resetSignal'&&event.newValue)leaveClearedSession();
 });
 function closeSettings(){
- const field=$('#seconds');
- if(!field.reportValidity())return;
  settings.shuffle=$('#shuffleOrder').checked;settings.timed=$('#timerEnabled').checked;
- if(settings.timed)settings.seconds=field.valueAsNumber;save('settings',settings);prefs.close();
+ save('settings',settings);prefs.close();
 }
 prefs.addEventListener('close',resumeClock);
 function stopClock(){clearInterval(timer);timer=null;deadline=null}
@@ -1057,8 +1041,8 @@ function resumeClock(){
  if(session?.duel)return;
  if(mode===null||session.result||!session.queue.length||document.querySelector('dialog[open]')||session.timed===false||document.hidden)return;
  if(deadline===null){
-   session.limit??=settings.seconds*1000;
-   session.remaining??=session.limit;
+   session.limit=25000;
+   session.remaining=Number.isFinite(session.remaining)?clamp(session.remaining,0,session.limit):session.limit;
    deadline=Date.now()+session.remaining;
    timer=setInterval(tick,100);
  }
@@ -1300,7 +1284,8 @@ let pinState=null;
 const soilExamples={'Alluvial':'Uttar Pradesh','Black':'Maharashtra','Red and yellow':'Andhra Pradesh','Laterite':'Karnataka','Arid':'Rajasthan','Forest and mountainous':'Himachal Pradesh'};
 function question(){
  const key=session.queue[0],q=bank[key%bank.length];
- const type=session.itemModes?.[key]??q.type;
+ // Adopt the current selection on older saves, then keep it for this run.
+ const type=session.duel?q.type:(session.practiceMode??=session.itemModes?.[key]??q.type);
  const states=type==='locate'&&q.kind==='Soil'?[soilExamples[q.names[0]]]:q.states;
  return {...q,type,states};
 }
@@ -1314,8 +1299,10 @@ function modeControl(q,answered){
 }
 function switchItem(type){
  if(session.result||question().type===type)return;
- session.itemModes??={};
- session.itemModes[session.queue[0]]=type;
+ session.practiceMode=type;
+ // Both the location and its name have now been shown.
+ session.switched??=[];
+ if(!session.switched.includes(session.queue[0]))session.switched.push(session.queue[0]);
  delete session.draft;delete session.draftPin;delete session.draftState;pin=null;pinState=null;persist();play();
 }
 function orderQuestions(queue){if(!settings.shuffle)return queue.sort((a,b)=>a-b);for(let i=queue.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[queue[i],queue[j]]=[queue[j],queue[i]]}return queue}
@@ -1527,7 +1514,7 @@ function reviewSession(ids){
 }
 function practiseMissed(){
  if(session.queue.length||!session.missed?.length)return;
- session=reviewSession(session.missed);pin=null;pinState=null;save(recentKey(),mode);persist();play(true);
+ session={...reviewSession(session.missed),practiceMode:session.practiceMode};pin=null;pinState=null;save(recentKey(),mode);persist();play(true);
 }
 function showResult(){
   mapSize.disconnect();
@@ -1622,7 +1609,7 @@ function play(enter=false){
         <div class="prompt">
           <h1 tabindex="-1">${identify?'Identify the '+q.kind.toLowerCase():'Locate '+item}</h1>
           <p>${questionHint(q)}</p>
-          <small>${s.seen.includes(s.queue[0])?'Retry · ':''}${setLabel(q.ch)} · ${q.kind}</small>
+          <small>${s.switched?.includes(s.queue[0])?'Practice only · ':s.seen.includes(s.queue[0])?'Retry · ':''}${setLabel(q.ch)} · ${q.kind}</small>
         </div>
         ${r?'':clock}
         ${answerPanel(q,r)}
@@ -1666,7 +1653,10 @@ function grade(reveal,timeout=false){if(session.result)return;
  }
  session.result={ok:!!ok,reveal,timeout,pin,near};
  const id=session.queue[0];session.xpEarned??=[];
- if(ok&&!session.xpEarned.includes(id)){session.xpEarned.push(id);awardXP()}
+ if(ok&&!session.seen.includes(id)&&!session.reviewIds&&!session.switched?.includes(id)&&!session.xpEarned.includes(id)){
+   session.xpEarned.push(id);
+   awardXP(bank[id],session);
+ }
  persist();
  play();
  if(window.matchMedia('(max-width: 860px)').matches){
@@ -1738,9 +1728,20 @@ function dailyReward(now=new Date(),run=session,chapterKey=runKey(mode)){
  save(key,{date,runs:Math.min(5,repeats+1)});
  return run.rewardRate;
 }
-function awardXP(run=session,chapterKey=runKey(mode)){
+function awardXP(q,run){
  if(!player)return 0;
- const amount=dailyReward(new Date(),run,chapterKey);player.xp+=amount;save('player',player);displayXP();if(player.joined)syncScore().catch(()=>{});
+ // Chapter, Zen and duel decks share the same bank objects.
+ const now=new Date(),date=xpCalendar.format(now);
+ const history=!!historyChapters[q.ch];
+ const chapterKey=runKey(q.ch,history?'History':'Geography');
+ const id=chapterKey+':'+(history?historyBank:geographyBank).indexOf(q);
+ if(player.rewards?.date!==date)player.rewards={date,counts:{}};
+ const counts=player.rewards.counts;
+ if(counts[id]>=2)return 0;
+ counts[id]=(counts[id]??0)+1;
+ run.rates??={};
+ const amount=dailyReward(now,run.rates[chapterKey]??={},chapterKey);
+ player.xp+=amount;save('player',player);displayXP();if(player.joined)syncScore().catch(()=>{});
  const toast=$('#xpToast');toast.textContent='+'+amount+' XP';toast.classList.remove('earned');void toast.offsetWidth;toast.classList.add('earned');
  return amount;
 }
@@ -1860,13 +1861,21 @@ async function refreshBoard(){
  try{
  const rows=(await rpc('mappy_board')).filter(player=>player.xp>0);
  const entering=!$('#rankList').childElementCount;
- $('#rankList').replaceChildren(...rows.map(p=>{
+ $('#rankList').replaceChildren(...rows.map((p,i)=>{
  const li=document.createElement('li'),points=document.createElement('b');
  const xpLabel = p.xp >= 1200 ? `${Math.round(p.xp / 100) / 10}k` : p.xp;
  if(entering)li.className='new-row';
- li.textContent=p.name+(p.id===player.id?' (you)':'');
+ const rank=document.createElement('span'),name=document.createElement('span');
+ rank.className='rank';
+ if(i<3){
+   rank.title=['Gold · 1st place','Silver · 2nd place','Bronze · 3rd place'][i];
+   rank.setAttribute('role','img');
+   rank.setAttribute('aria-label',rank.title);
+   rank.innerHTML=icon('medal');
+ }else rank.textContent=i+1;
+ name.textContent=p.name+(p.id===player.id?' (you)':'');
  points.textContent=`${xpLabel} XP`;
- li.append(points);return li;
+ li.append(rank,name,points);return li;
  }));
  $('#shareStatus').textContent=rows.length?'':'No players with XP yet. Earn XP to appear here.';
  }catch{$('#shareStatus').textContent='Couldn’t load scores. Check your connection.'}
@@ -2378,9 +2387,7 @@ const duel=(()=>{
     while(receipt.through<room.results.length){
       const i=receipt.through++;
       if(room.results[i][own()]){
-        const {ch}=all[room.deck[i]];
-        const rate=receipt.rates[ch]??={};
-        receipt.xp+=awardXP(rate,runKey(ch,historyChapters[ch]?'History':'Geography'));
+        receipt.xp+=awardXP(all[room.deck[i]],receipt);
       }
       remember();
     }
@@ -2491,6 +2498,51 @@ else if(player){
 }
 recordPageView();
 </script>
+<!-- Lucide and Feather icon licenses
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
 </body>
 <!-- Embedded Geist font license
 Copyright 2024 The Geist Project Authors (https://github.com/vercel/geist-font) Geist-Italic[wght].ttf: Copyright 2024 The Geist Project Authors (https://github.com/vercel/geist-font)

@@ -14,6 +14,12 @@ Enter a nickname or choose **Continue as guest**. Sharing XP on the public leade
 
 Use the sun or moon in the header to switch between light and dark. Select **System** in Settings to follow your device. Use the layers button to show state names. With the map focused, use + and − to zoom and 0 to reset.
 
+Solo practice keeps the selected Locating or Identifying mode for the run, including when you resume it. Timed practice gives 25 seconds per question. Turn the timer off in Settings for untimed practice.
+
+Each question can earn XP twice per day across chapters, Zen and 1v1. Solo XP requires a correct first try. Switching modes on that question, revealing the answer, retries and reviews are practice only. A chapter starts at 15 XP per answer and drops by 2 on each rewarded replay, to a minimum of 5. Daily limits reset at midnight in India. The browser tracks the limits locally so offline practice still works.
+
+The inline SVG icons come from Lucide 1.91.0. License notices are included in `index.html`.
+
 ## 1v1 matches
 
 Open **1v1** beside the XP leaderboard. Copy your eight-character room code or enter a friend’s code to join them. Closing the sidebar keeps you in the room. **Leave** exits it.
