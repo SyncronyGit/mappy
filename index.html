@@ -467,6 +467,10 @@ body.matching :is(.brand,#xpButton):disabled {opacity:1}
   body.matching main {display:grid}
 }
 /* Pointer, keyboard and layout adaptations */
+@media(hover:hover) and (prefers-reduced-motion:no-preference) {
+  .chapter-row :is(.thumb,[data-preview]) svg {transition:transform .18s var(--ease)}
+  .chapter-row:hover :is(.thumb,[data-preview]) svg {transform:scale(1.1)}
+}
 @media(hover:hover) {
   button:hover:not(:disabled,.brand,.place,.primary,.chapter,[aria-pressed=true],.ready),summary:hover {background-color:var(--subtle)}
   button.primary:hover:not(:disabled) {background:var(--hover)}
